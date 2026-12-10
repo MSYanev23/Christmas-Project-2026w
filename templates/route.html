@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Маршрут на шейната{% endblock %}
+
+{% block content %}
+  <h1>🛷 Маршрут на шейната</h1>
+  <p>Шейната спира във всеки град по азбучен ред и оставя подаръците на децата там.</p>
+
+  <ol class="route">
+    {% for stop in stops %}
+      <li class="route-stop">
+        <h2>{{ stop.city }} <span class="route-count">– {{ stop.gift_count }} {% if stop.gift_count == 1 %}подарък{% else %}подаръка{% endif %}</span></h2>
+        <ul class="deliveries">
+          {% for entry in stop.deliveries %}
+            <li>
+              <a href="{{ url_for('children.detail', child_id=entry.child.id) }}">{{ entry.child.name }}</a>:
+              {% for gift in entry.gifts %}{{ gift.name }}{% if not loop.last %}, {% endif %}{% else %}няма желания{% endfor %}
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% else %}
+      <li>Все още няма деца – шейната си почива.</li>
+    {% endfor %}
+  </ol>
+{% endblock %}

@@ -496,3 +496,27 @@ button:hover,
     padding: 0.5rem 0.4rem;
   }
 }
+
+/* ----- sleigh route: numbered stops ----------------------------------- */
+
+.route {
+  padding-left: 1.75rem;
+}
+
+.route-stop::marker {
+  font-family: var(--font-title);
+  font-weight: bold;
+  color: var(--berry);
+  font-size: 1.3rem;
+}
+
+.route-stop h2 {
+  margin: 1.25rem 0 0.25rem;
+}
+
+.route-count {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--muted);
+}

@@ -93,6 +93,15 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(report["by_category"],
                          {"Играчка": 1, "Книга": 1, "Въглен": 1})
 
+    def test_route_groups_children_by_city(self):
+        self.workshop.write_letter(self.child, ["1", "2"])
+        self.workshop.add_child("Иван", 9, "Варна")
+        self.workshop.add_child("Ели", 4, "Бургас")
+        route = self.workshop.route()
+        self.assertEqual([stop["city"] for stop in route], ["Бургас", "Варна", "София"])
+        self.assertEqual(route[2]["gift_count"], 2)
+        self.assertEqual(route[2]["deliveries"][0]["child"], self.child)
+
     def test_data_survives_restart(self):
         self.workshop.write_letter(self.child, ["1", "2"])
         self.workshop.record_deed(self.child, "good")

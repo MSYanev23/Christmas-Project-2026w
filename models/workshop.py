@@ -178,6 +178,21 @@ class Workshop:
             "by_category": by_category,
         }
 
+    def route(self):
+        """Sleigh route: children grouped by city, cities in A-Z order.
+
+        Returns a list of stops; each stop has the city, the deliveries
+        (child + gifts) and how many gifts are left there.
+        """
+        stops = {}
+        for child in self.__children:
+            if child.city not in stops:
+                stops[child.city] = {"city": child.city, "deliveries": [], "gift_count": 0}
+            gifts = self.gifts_for(child)
+            stops[child.city]["deliveries"].append({"child": child, "gifts": gifts})
+            stops[child.city]["gift_count"] += len(gifts)
+        return [stops[city] for city in sorted(stops)]
+
     @staticmethod
     def days_until_christmas(today=None):
         """Days left until 25 December (0 on Christmas day itself)."""

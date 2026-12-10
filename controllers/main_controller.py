@@ -1,4 +1,4 @@
-"""Controller for the home page and the workshop report.
+"""Controller for the home page, the workshop report and the sleigh route.
 
 Controllers contain no business logic: they only call the model and
 choose which template to show.
@@ -21,3 +21,8 @@ def index():
 def report():
     # All calculations happen in the model - the template only shows them.
     return render_template("report.html", report=workshop.report())
+
+
+@main_bp.route("/route")
+def route():
+    return render_template("route.html", stops=workshop.route())

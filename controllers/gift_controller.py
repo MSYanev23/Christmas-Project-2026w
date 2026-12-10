@@ -9,12 +9,15 @@ gifts_bp = Blueprint("gifts", __name__, url_prefix="/gifts")
 
 @gifts_bp.route("")
 def list_gifts():
-    # Optional filter from the address, e.g. /gifts?category=Книга
+    # Optional filter and sorting from the address,
+    # e.g. /gifts?category=Книга&sort=price
     category = request.args.get("category", "")
+    sort = request.args.get("sort", "")
     return render_template("gifts/list.html",
-                           gifts=workshop.gifts_in_category(category),
+                           gifts=workshop.gifts_in_category(category, sort == "price"),
                            categories=workshop.categories(),
-                           selected=category)
+                           selected=category,
+                           sort=sort)
 
 
 @gifts_bp.route("/new", methods=["GET", "POST"])

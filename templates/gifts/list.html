@@ -9,12 +9,20 @@
 
   <nav class="filter">
     Покажи:
-    <a href="{{ url_for('gifts.list_gifts') }}"
+    <a href="{{ url_for('gifts.list_gifts', sort=sort or None) }}"
        class="{% if not selected %}active{% endif %}">Всички</a>
     {% for category in categories %}
-      <a href="{{ url_for('gifts.list_gifts', category=category) }}"
+      <a href="{{ url_for('gifts.list_gifts', category=category, sort=sort or None) }}"
          class="{% if category == selected %}active{% endif %}">{{ category }}</a>
     {% endfor %}
+  </nav>
+
+  <nav class="filter">
+    Подреди:
+    <a href="{{ url_for('gifts.list_gifts', category=selected or None) }}"
+       class="{% if sort != 'price' %}active{% endif %}">по ред на добавяне</a>
+    <a href="{{ url_for('gifts.list_gifts', category=selected or None, sort='price') }}"
+       class="{% if sort == 'price' %}active{% endif %}">по цена</a>
   </nav>
 
   <table class="table">

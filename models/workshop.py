@@ -61,11 +61,19 @@ class Workshop:
             return []
         return gift_class.EXTRA_FIELDS
 
-    def gifts_in_category(self, category=None):
-        """Catalog filtered by category; no category means all gifts."""
-        if not category:
-            return self.gifts
-        return [gift for gift in self.__gifts if gift.category() == category]
+    def gifts_in_category(self, category=None, by_price=False):
+        """Catalog filtered by category; no category means all gifts.
+
+        With by_price=True the gifts are sorted from cheapest to most
+        expensive - sorted() uses Gift.__lt__ to compare them.
+        """
+        if category:
+            gifts = [gift for gift in self.__gifts if gift.category() == category]
+        else:
+            gifts = self.gifts
+        if by_price:
+            return sorted(gifts)
+        return gifts
 
     # ----- changes (each one is saved immediately) ---------------------
 

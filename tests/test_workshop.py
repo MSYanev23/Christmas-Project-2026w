@@ -50,6 +50,12 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(len(self.workshop.gifts_in_category()), 3)
         self.assertEqual(self.workshop.gifts_in_category("Няма такава"), [])
 
+    def test_sort_by_price(self):
+        names = [gift.name for gift in self.workshop.gifts_in_category(by_price=True)]
+        self.assertEqual(names, ["Приказки", "Влакче", "Дрон"])
+        toys = self.workshop.gifts_in_category("Играчка", by_price=True)
+        self.assertEqual([gift.name for gift in toys], ["Влакче", "Дрон"])
+
     def test_extra_fields(self):
         self.assertEqual([field[0] for field in Workshop.extra_fields("Книга")], ["pages"])
         self.assertEqual(Workshop.extra_fields("Няма такава"), [])

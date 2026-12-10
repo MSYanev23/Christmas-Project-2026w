@@ -13,6 +13,7 @@ OOP principles shown here:
 from datetime import date
 
 from models.child import Child
+from models.elf import Elf, HelperElf
 from models.gift import GIFT_TYPES, Coal
 from models.sleigh import Sleigh
 
@@ -182,7 +183,28 @@ class Workshop:
             "by_category": by_category,
             "sleigh": sleigh,
             "left_behind": left_behind,
+            "elves": self.assign_to_elves(all_gifts),
         }
+
+    @staticmethod
+    def assign_to_elves(gifts):
+        """Give every gift to the first elf who can make it.
+
+        The specialists come first; the helper elf is last and takes
+        everything nobody else can make (coal, new kinds of gifts).
+        """
+        elves = [
+            Elf("Тинка", "Играчка"),
+            Elf("Книжко", "Книга"),
+            Elf("Медко", "Сладкиш"),
+            HelperElf("Сръчко"),
+        ]
+        for gift in gifts:
+            for elf in elves:
+                if elf.can_make(gift):      # polymorphism: Elf or HelperElf
+                    elf.assign(gift)
+                    break
+        return elves
 
     def load_sleigh(self, deliveries):
         """Put as many gifts as fit into the sleigh.

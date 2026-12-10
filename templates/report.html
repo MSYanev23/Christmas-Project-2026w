@@ -34,6 +34,23 @@
     </tbody>
   </table>
 
+  <h2>🧝 Работа за елфите</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Елф</th><th>Специалност</th><th>Подаръци</th><th>Часове</th></tr>
+    </thead>
+    <tbody>
+      {% for elf in report.elves %}
+        <tr>
+          <td>{{ elf.name }}</td>
+          <td>{{ elf.specialty }}</td>
+          <td>{{ elf.task_count }}</td>
+          <td>{{ elf.hours }} ч.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
   <h2>🛷 Шейната</h2>
   <p>Товар: <strong>{{ report.sleigh.total_kg }} кг</strong> от {{ report.sleigh.max_kg }} кг
      (свободни {{ report.sleigh.free_kg }} кг).</p>

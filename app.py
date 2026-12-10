@@ -1,10 +1,8 @@
-"""Entry point: creates the Flask application and connects all parts.
-
-Run with:  python app.py   then open http://127.0.0.1:5000
-"""
+"""Entry point: creates the Flask application and connects all parts."""
 
 from flask import Flask, render_template
 
+from controllers.gift_controller import gifts_bp
 from controllers.main_controller import main_bp
 
 
@@ -13,6 +11,7 @@ def create_app():
     app.secret_key = "ho-ho-ho"     # needed for flash messages
 
     app.register_blueprint(main_bp)
+    app.register_blueprint(gifts_bp)
 
     @app.errorhandler(404)
     def page_not_found(error):

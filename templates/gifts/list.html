@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог с подаръци{% endblock %}
+
+{% block content %}
+  <h1>🎁 Каталог с подаръци</h1>
+
+  <nav class="filter">
+    Покажи:
+    <a href="{{ url_for('gifts.list_gifts') }}"
+       class="{% if not selected %}active{% endif %}">Всички</a>
+    {% for category in categories %}
+      <a href="{{ url_for('gifts.list_gifts', category=category) }}"
+         class="{% if category == selected %}active{% endif %}">{{ category }}</a>
+    {% endfor %}
+  </nav>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Име</th>
+        <th>Вид</th>
+        <th>Цена</th>
+        <th>Изработка</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for gift in gifts %}
+        <tr>
+          <td>{{ gift.name }}</td>
+          <td>{{ gift.category() }}</td>
+          <td>{{ "%.2f"|format(gift.price) }} €</td>
+          <td>{{ gift.production_time() }} ч.</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">Няма подаръци от този вид.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

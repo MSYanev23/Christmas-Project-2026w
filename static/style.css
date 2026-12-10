@@ -37,3 +37,24 @@ body {
   background: #fbe4e4;
   border: 1px solid #b3202a;
 }
+
+.filter a {
+  margin-right: 0.5rem;
+}
+
+.filter a.active {
+  font-weight: bold;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}

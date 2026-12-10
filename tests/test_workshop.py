@@ -81,6 +81,7 @@ class WorkshopTests(unittest.TestCase):
         report = self.workshop.report()
         self.assertEqual(report["nice"], [self.child])
         self.assertEqual(report["naughty"], [naughty])
+        self.assertEqual((report["nice_count"], report["naughty_count"]), (1, 1))
         self.assertEqual(report["total_hours"], 6.1)     # 3 + 3 + coal 0.1
         self.assertEqual(report["total_price"], 45)      # 30 + 15 + coal 0
         self.assertEqual(report["by_category"],

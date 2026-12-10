@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Отчет на работилницата{% endblock %}
+
+{% block content %}
+  <h1>📋 Отчет на работилницата</h1>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-value">{{ report.total_hours }} ч.</span>
+      <span class="stat-label">общо време за изработка</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{ "%.2f"|format(report.total_price) }} €</span>
+      <span class="stat-label">обща стойност</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{ report.nice_count }} / {{ report.naughty_count }}</span>
+      <span class="stat-label">добри / лоши деца</span>
+    </div>
+  </div>
+
+  <h2>🎁 Подаръци по вид</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Вид</th><th>Брой</th></tr>
+    </thead>
+    <tbody>
+      {% for category, count in report.by_category.items() %}
+        <tr><td>{{ category }}</td><td>{{ count }}</td></tr>
+      {% else %}
+        <tr><td colspan="2">Все още няма подаръци за раздаване.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>😇 Добри деца – получават подаръците от писмото си</h2>
+  <ul class="deliveries">
+    {% for entry in report.deliveries if entry.child.is_nice %}
+      <li>
+        <a href="{{ url_for('children.detail', child_id=entry.child.id) }}">{{ entry.child.name }}</a>
+        ({{ entry.child.city }}):
+        {% for gift in entry.gifts %}{{ gift.describe() }}{% if not loop.last %}; {% endif %}{% else %}няма желания{% endfor %}
+      </li>
+    {% else %}
+      <li>Няма добри деца.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>😈 Лоши деца – получават въглен</h2>
+  <ul class="deliveries">
+    {% for entry in report.deliveries if not entry.child.is_nice %}
+      <li>
+        <a href="{{ url_for('children.detail', child_id=entry.child.id) }}">{{ entry.child.name }}</a>
+        ({{ entry.child.city }}):
+        {% for gift in entry.gifts %}{{ gift.describe() }}{% if not loop.last %}; {% endif %}{% endfor %}
+      </li>
+    {% else %}
+      <li>Няма лоши деца. 🎉</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

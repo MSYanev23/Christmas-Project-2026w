@@ -157,9 +157,13 @@ class Workshop:
             category = gift.category()           # polymorphism: each class
             by_category[category] = by_category.get(category, 0) + 1   # answers
 
+        nice = [child for child in self.__children if child.is_nice]
+        naughty = [child for child in self.__children if not child.is_nice]
         return {
-            "nice": [child for child in self.__children if child.is_nice],
-            "naughty": [child for child in self.__children if not child.is_nice],
+            "nice": nice,
+            "naughty": naughty,
+            "nice_count": len(nice),
+            "naughty_count": len(naughty),
             "deliveries": deliveries,
             "total_hours": round(sum(gift.production_time() for gift in all_gifts), 1),
             "total_price": round(sum(gift.price for gift in all_gifts), 2),

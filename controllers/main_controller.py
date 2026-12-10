@@ -1,4 +1,4 @@
-"""Controller for the home page.
+"""Controller for the home page and the workshop report.
 
 Controllers contain no business logic: they only call the model and
 choose which template to show.
@@ -15,3 +15,9 @@ main_bp = Blueprint("main", __name__)
 def index():
     return render_template("index.html",
                            days_left=workshop.days_until_christmas())
+
+
+@main_bp.route("/report")
+def report():
+    # All calculations happen in the model - the template only shows them.
+    return render_template("report.html", report=workshop.report())

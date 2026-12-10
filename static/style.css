@@ -2,7 +2,8 @@
    Santa's Workshop - "advent calendar" theme.
 
    Colours: pine green (the calendar board), berry red (the doors),
-   gold (numbers and frames) and snow white.
+   gold (numbers and frames) and snow white. In dark mode the page
+   becomes a Christmas night: deep green, light text, white snow.
    Fonts are stored in static/fonts, so the site works offline.
    ===================================================================== */
 
@@ -31,31 +32,35 @@
   --snow: #f3f6f4;
   --paper: #ffffff;
   --ink: #1d2b24;
-  --muted: #5c6b63;
-  --line: #dde5e0;
 
-  /* Colours by role. The pages use these names; dark mode only has to
-     change the values here, not every rule below. */
-  --bg: var(--snow);                    /* page background */
-  --surface: var(--paper);              /* the sheet, inputs, letters */
-  --surface-soft: var(--gold-light);    /* table headers, gift tags */
-  --text: var(--ink);
-  --heading: var(--pine);               /* titles, links, names */
-  --accent: var(--berry);               /* red text: prices, naughty */
+  /* Colours by role. The pages use these names, so dark mode only has
+     to change the values here, not every rule below.
+     light-dark(A, B) means: colour A in light mode, colour B in dark mode.
+     The browser picks the mode from the computer's setting. */
+  color-scheme: light dark;
+
+  --bg: light-dark(var(--snow), #0c1813);            /* page background */
+  --surface: light-dark(var(--paper), #13241c);      /* sheet, inputs */
+  --surface-soft: light-dark(var(--gold-light), #2c2816); /* tags, headers */
+  --text: light-dark(var(--ink), #e4ece7);
+  --muted: light-dark(#5c6b63, #9fb3a8);
+  --line: light-dark(#dde5e0, #2b3f35);
+  --heading: light-dark(var(--pine), #8fcfaa);       /* titles, links */
+  --accent: light-dark(var(--berry), #f07c84);       /* red text */
   --on-color: #ffffff;                  /* text on red or green buttons */
-  --input-border: #b8c6be;
-  --success-bg: var(--pine-light);
-  --success-text: var(--pine-dark);
-  --success-border: var(--pine);
-  --error-bg: var(--berry-light);
-  --error-text: var(--berry-dark);
-  --flake: #c3d3ca;
-  --scroll-edge: #f4efe2;
-  --scroll-dash: #d8cfb8;
-  --notebook-line: #c9dbe8;
-  --notebook-margin: var(--berry-light);
-  --disabled: #a3ada7;
-  --disabled-line: #c4ccc7;
+  --input-border: light-dark(#b8c6be, #3c5548);
+  --success-bg: light-dark(var(--pine-light), #173a29);
+  --success-text: light-dark(var(--pine-dark), #bfe6cf);
+  --success-border: light-dark(var(--pine), #5fae84);
+  --error-bg: light-dark(var(--berry-light), #3d1519);
+  --error-text: light-dark(var(--berry-dark), #ffc2c6);
+  --flake: light-dark(#c3d3ca, #e8f1ec);             /* white at night */
+  --scroll-edge: light-dark(#f4efe2, #1c2a20);
+  --scroll-dash: light-dark(#d8cfb8, #3a4a3e);
+  --notebook-line: light-dark(#c9dbe8, #2a4152);
+  --notebook-margin: light-dark(var(--berry-light), #5a2229);
+  --disabled: light-dark(#a3ada7, #5d6e65);
+  --disabled-line: light-dark(#c4ccc7, #44544b);
 
   --font-title: "Yeseva One", Georgia, serif;
   --font-hand: "Bad Script", "Segoe Print", cursive;

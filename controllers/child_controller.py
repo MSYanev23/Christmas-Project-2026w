@@ -43,7 +43,8 @@ def deed(child_id):
         abort(404)
     try:
         workshop.record_deed(child, request.form.get("type", ""))
-        flash(f"Делото е записано. {child.name} има {child.behavior} точки.", "success")
+        flash(f"Делото е записано. {child.name} има {child.behavior} точки.",
+              "success")
     except ValueError as error:
         flash(str(error), "error")
     return redirect(url_for("children.detail", child_id=child.id))

@@ -41,7 +41,8 @@ class JsonStorage:
             with open(self.__path, encoding="utf-8") as file:
                 data = json.load(file)
         except json.JSONDecodeError as error:
-            raise ValueError(f"The data file {self.__path} is not valid JSON: {error}")
+            raise ValueError(
+                f"The data file {self.__path} is not valid JSON: {error}")
 
         gifts = [self.__gift_from_dict(item) for item in data.get("gifts", [])]
 
@@ -60,7 +61,9 @@ class JsonStorage:
     @staticmethod
     def __gift_from_dict(item):
         """Pick the right class by category and let it build itself."""
-        gift_class = GIFT_TYPES.get(item.get("category"))
+        category = item.get("category")
+        gift_class = GIFT_TYPES.get(category)
         if gift_class is None:
-            raise ValueError(f"Unknown gift category in data file: {item.get('category')!r}")
+            raise ValueError(
+                f"Unknown gift category in data file: {category!r}")
         return gift_class.from_dict(item)

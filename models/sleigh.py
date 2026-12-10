@@ -14,7 +14,8 @@ class Sleigh:
     def __init__(self, max_kg):
         max_kg = to_number(max_kg, "Максимален товар")
         if max_kg <= 0:
-            raise ValueError("Максималният товар трябва да е положително число.")
+            raise ValueError(
+                "Максималният товар трябва да е положително число.")
         self.__max_kg = max_kg
         self.__load = []
 

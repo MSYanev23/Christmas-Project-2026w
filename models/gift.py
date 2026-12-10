@@ -99,7 +99,7 @@ class Gift(ABC):
         return self.describe()
 
     def __lt__(self, other):
-        """Compare gifts by price, so sorted(gifts) orders them cheapest first."""
+        """Compare by price, so sorted(gifts) puts the cheapest first."""
         return self.price < other.price
 
 
@@ -182,7 +182,8 @@ class Book(Gift):
     def pages(self, value):
         value = to_number(value, "Брой страници")
         if not isinstance(value, int) or value <= 0:
-            raise ValueError("Броят страници трябва да е цяло положително число.")
+            raise ValueError(
+                "Броят страници трябва да е цяло положително число.")
         self.__pages = value
 
     def category(self):

@@ -44,7 +44,8 @@ class Child:
     @age.setter
     def age(self, value):
         value = to_number(value, "Възраст")
-        if not isinstance(value, int) or not Child.MIN_AGE <= value <= Child.MAX_AGE:
+        is_whole = isinstance(value, int)
+        if not is_whole or not Child.MIN_AGE <= value <= Child.MAX_AGE:
             raise ValueError(
                 f"Възрастта трябва да е цяло число между "
                 f"{Child.MIN_AGE} и {Child.MAX_AGE} години."
@@ -93,7 +94,7 @@ class Child:
     # ----- saving / loading --------------------------------------------
 
     def to_dict(self):
-        """Wishes are saved only as gift ids; storage links them back on load."""
+        """Save the wishes only as gift ids (storage links them on load)."""
         return {
             "id": self.id,
             "name": self.name,
@@ -105,7 +106,7 @@ class Child:
 
     @classmethod
     def from_dict(cls, data):
-        """Create a child from saved data (without wishes - see JsonStorage)."""
+        """Create a child from saved data (wishes are added by storage)."""
         return cls(data["id"], data["name"], data["age"], data["city"],
                    data.get("behavior", 0))
 

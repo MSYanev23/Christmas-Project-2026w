@@ -40,7 +40,8 @@ def main():
         Coal(),
     ]
     for gift in gifts:
-        # print(gift) calls __str__ -> describe() -> category() + production_time()
+        # print(gift) calls __str__ -> describe(), which uses
+        # category() and production_time() of the concrete class
         print(f"{type(gift).__name__:6} | {gift} | {gift.to_dict()}")
 
     print("\nSorted by price (__lt__):")
@@ -49,39 +50,49 @@ def main():
 
     section("3. Encapsulation: validated setters")
     expect_error(ValueError, lambda: Toy(9, "Топка", -5, 3), "Negative price")
-    expect_error(ValueError, lambda: Book(9, "   ", 10, 100), "Empty gift name")
-    expect_error(ValueError, lambda: Book(9, "Книга", 10, 0), "Book with 0 pages")
-    expect_error(ValueError, lambda: Child(9, "", 5, "София"), "Empty child name")
+    expect_error(ValueError, lambda: Book(9, "   ", 10, 100),
+                 "Empty gift name")
+    expect_error(ValueError, lambda: Book(9, "Книга", 10, 0),
+                 "Book with 0 pages")
+    expect_error(ValueError, lambda: Child(9, "", 5, "София"),
+                 "Empty child name")
     expect_error(ValueError, lambda: Child(9, "Иван", 0, "София"), "Age 0")
     expect_error(ValueError, lambda: Child(9, "Иван", 15, "София"), "Age 15")
-    expect_error(ValueError, lambda: Child(9, "Иван", "abc", "София"), "Age 'abc'")
+    expect_error(ValueError, lambda: Child(9, "Иван", "abc", "София"),
+                 "Age 'abc'")
 
     section("4. Encapsulation: behaviour points")
     child = Child(1, "Мария", 6, "Пловдив")
     print(f"Start: {child.behavior} points, nice = {child.is_nice}")
     child.add_bad_deed()
     child.add_bad_deed()
-    print(f"After 2 bad deeds: {child.behavior} points, nice = {child.is_nice}")
+    print(f"After 2 bad deeds: {child.behavior} points, "
+          f"nice = {child.is_nice}")
     child.add_good_deed()
     child.add_good_deed()
     child.add_good_deed()
-    print(f"After 3 good deeds: {child.behavior} points, nice = {child.is_nice}")
+    print(f"After 3 good deeds: {child.behavior} points, "
+          f"nice = {child.is_nice}")
 
     def set_behavior():
         child.behavior = 100
 
-    expect_error(AttributeError, set_behavior, "child.behavior = 100 (no setter)")
+    expect_error(AttributeError, set_behavior,
+                 "child.behavior = 100 (no setter)")
 
     section("5. Wishes: max 3, age limit, no duplicates")
     big_toy = Toy(10, "Дрон с камера", 120, 12)
-    expect_error(ValueError, lambda: child.add_wish(big_toy), "Toy for 12+ to a 6-year-old")
+    expect_error(ValueError, lambda: child.add_wish(big_toy),
+                 "Toy for 12+ to a 6-year-old")
 
     child.add_wish(gifts[0])
     child.add_wish(gifts[1])
-    expect_error(ValueError, lambda: child.add_wish(gifts[1]), "Same gift twice")
+    expect_error(ValueError, lambda: child.add_wish(gifts[1]),
+                 "Same gift twice")
     child.add_wish(gifts[2])
     print("Wishes:", [gift.name for gift in child.wishes])
-    expect_error(ValueError, lambda: child.add_wish(Sweet(11, "Бонбони", 2, 50)), "4th wish")
+    candy = Sweet(11, "Бонбони", 2, 50)
+    expect_error(ValueError, lambda: child.add_wish(candy), "4th wish")
 
     copy = child.wishes
     copy.clear()

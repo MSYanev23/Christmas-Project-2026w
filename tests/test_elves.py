@@ -29,10 +29,12 @@ class ElfTests(unittest.TestCase):
 
     def test_workshop_shares_out_the_gifts(self):
         gifts = [Toy(1, "Влакче", 30, 3), Toy(2, "Мече", 20, 1),
-                 Book(3, "Приказки", 15, 200), Sweet(4, "Шоколад", 4, 100), Coal()]
+                 Book(3, "Приказки", 15, 200), Sweet(4, "Шоколад", 4, 100),
+                 Coal()]
         elves = Workshop.assign_to_elves(gifts)
         counts = {elf.name: elf.task_count for elf in elves}
-        self.assertEqual(counts, {"Тинка": 2, "Книжко": 1, "Медко": 1, "Сръчко": 1})
+        self.assertEqual(counts,
+                         {"Тинка": 2, "Книжко": 1, "Медко": 1, "Сръчко": 1})
         self.assertEqual(elves[-1].tasks[0].category(), "Въглен")
 
 

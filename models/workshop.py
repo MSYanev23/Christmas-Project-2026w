@@ -71,7 +71,8 @@ class Workshop:
         expensive - sorted() uses Gift.__lt__ to compare them.
         """
         if category:
-            gifts = [gift for gift in self.__gifts if gift.category() == category]
+            gifts = [gift for gift in self.__gifts
+                     if gift.category() == category]
         else:
             gifts = self.gifts
         if by_price:
@@ -128,7 +129,9 @@ class Workshop:
         """
         chosen = []
         for gift_id in gift_ids:
-            gift = self.find_gift(int(gift_id)) if str(gift_id).isdigit() else None
+            gift = None
+            if str(gift_id).isdigit():
+                gift = self.find_gift(int(gift_id))
             if gift is None:
                 raise ValueError("Избраният подарък не съществува.")
             chosen.append(gift)
@@ -165,8 +168,9 @@ class Workshop:
 
         by_category = {}
         for gift in all_gifts:
-            category = gift.category()           # polymorphism: each class
-            by_category[category] = by_category.get(category, 0) + 1   # answers
+            # Polymorphism: each class answers category() in its own way.
+            category = gift.category()
+            by_category[category] = by_category.get(category, 0) + 1
 
         sleigh, left_behind = self.load_sleigh(deliveries)
 
@@ -178,7 +182,8 @@ class Workshop:
             "nice_count": len(nice),
             "naughty_count": len(naughty),
             "deliveries": deliveries,
-            "total_hours": round(sum(gift.production_time() for gift in all_gifts), 1),
+            "total_hours": round(
+                sum(gift.production_time() for gift in all_gifts), 1),
             "total_price": round(sum(gift.price for gift in all_gifts), 2),
             "by_category": by_category,
             "sleigh": sleigh,
@@ -231,9 +236,12 @@ class Workshop:
         stops = {}
         for child in self.__children:
             if child.city not in stops:
-                stops[child.city] = {"city": child.city, "deliveries": [], "gift_count": 0}
+                stops[child.city] = {"city": child.city,
+                                     "deliveries": [],
+                                     "gift_count": 0}
             gifts = self.gifts_for(child)
-            stops[child.city]["deliveries"].append({"child": child, "gifts": gifts})
+            stops[child.city]["deliveries"].append(
+                {"child": child, "gifts": gifts})
             stops[child.city]["gift_count"] += len(gifts)
         return [stops[city] for city in sorted(stops)]
 

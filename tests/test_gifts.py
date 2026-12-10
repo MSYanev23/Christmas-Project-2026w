@@ -61,8 +61,10 @@ class GiftTests(unittest.TestCase):
         self.assertTrue(Book(2, "Книга", 10, 100).is_suitable_for(1))
 
     def test_sorted_by_price(self):
-        gifts = [Toy(1, "А", 30, 3), Sweet(2, "Б", 4, 100), Book(3, "В", 15, 100)]
-        self.assertEqual([gift.name for gift in sorted(gifts)], ["Б", "В", "А"])
+        gifts = [Toy(1, "А", 30, 3), Sweet(2, "Б", 4, 100),
+                 Book(3, "В", 15, 100)]
+        names = [gift.name for gift in sorted(gifts)]
+        self.assertEqual(names, ["Б", "В", "А"])
 
     def test_to_dict_and_from_dict_round_trip(self):
         for gift in [Toy(1, "Влакче", 30, 3), Book(2, "Приказки", 15.5, 250),

@@ -29,7 +29,8 @@ class WorkshopTests(unittest.TestCase):
         return Workshop(JsonStorage(self.path))
 
     def test_missing_file_gives_empty_workshop(self):
-        empty = Workshop(JsonStorage(os.path.join(self.temp_dir.name, "none.json")))
+        missing = os.path.join(self.temp_dir.name, "none.json")
+        empty = Workshop(JsonStorage(missing))
         self.assertEqual(empty.children, [])
         self.assertEqual(empty.gifts, [])
 
@@ -41,23 +42,27 @@ class WorkshopTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.workshop.add_gift("", {"name": "X", "price": "1"})
         with self.assertRaises(ValueError):
-            self.workshop.add_gift("Книга", {"name": "X", "price": "1"})  # no pages
+            # a book without pages
+            self.workshop.add_gift("Книга", {"name": "X", "price": "1"})
         self.assertEqual(len(self.workshop.gifts), 3)
 
     def test_filter_by_category(self):
-        names = [gift.name for gift in self.workshop.gifts_in_category("Играчка")]
+        toys = self.workshop.gifts_in_category("Играчка")
+        names = [gift.name for gift in toys]
         self.assertEqual(names, ["Влакче", "Дрон"])
         self.assertEqual(len(self.workshop.gifts_in_category()), 3)
         self.assertEqual(self.workshop.gifts_in_category("Няма такава"), [])
 
     def test_sort_by_price(self):
-        names = [gift.name for gift in self.workshop.gifts_in_category(by_price=True)]
+        gifts = self.workshop.gifts_in_category(by_price=True)
+        names = [gift.name for gift in gifts]
         self.assertEqual(names, ["Приказки", "Влакче", "Дрон"])
         toys = self.workshop.gifts_in_category("Играчка", by_price=True)
         self.assertEqual([gift.name for gift in toys], ["Влакче", "Дрон"])
 
     def test_extra_fields(self):
-        self.assertEqual([field[0] for field in Workshop.extra_fields("Книга")], ["pages"])
+        fields = Workshop.extra_fields("Книга")
+        self.assertEqual([field[0] for field in fields], ["pages"])
         self.assertEqual(Workshop.extra_fields("Няма такава"), [])
 
     def test_find_child(self):
@@ -87,7 +92,8 @@ class WorkshopTests(unittest.TestCase):
         report = self.workshop.report()
         self.assertEqual(report["nice"], [self.child])
         self.assertEqual(report["naughty"], [naughty])
-        self.assertEqual((report["nice_count"], report["naughty_count"]), (1, 1))
+        self.assertEqual(report["nice_count"], 1)
+        self.assertEqual(report["naughty_count"], 1)
         self.assertEqual(report["total_hours"], 6.1)     # 3 + 3 + coal 0.1
         self.assertEqual(report["total_price"], 45)      # 30 + 15 + coal 0
         self.assertEqual(report["by_category"],
@@ -104,13 +110,15 @@ class WorkshopTests(unittest.TestCase):
         self.workshop.add_child("Иван", 9, "Варна")
         self.workshop.add_child("Ели", 4, "Бургас")
         route = self.workshop.route()
-        self.assertEqual([stop["city"] for stop in route], ["Бургас", "Варна", "София"])
+        cities = [stop["city"] for stop in route]
+        self.assertEqual(cities, ["Бургас", "Варна", "София"])
         self.assertEqual(route[2]["gift_count"], 2)
         self.assertEqual(route[2]["deliveries"][0]["child"], self.child)
 
     def test_new_gift_kind_works_without_workshop_changes(self):
         puzzle = self.workshop.add_gift(
-            "Пъзел", {"name": "Карта на света", "price": "25", "pieces": "1000"})
+            "Пъзел",
+            {"name": "Карта на света", "price": "25", "pieces": "1000"})
         self.workshop.write_letter(self.child, [str(puzzle.id)])
         report = self.workshop.report()
         self.assertEqual(report["by_category"], {"Пъзел": 1})
@@ -118,7 +126,8 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(report["sleigh"].total_kg, 1)
         helper = report["elves"][-1]
         self.assertEqual(helper.tasks, [puzzle])     # the helper elf makes it
-        self.assertEqual(self.reload().find_gift(puzzle.id).category(), "Пъзел")
+        saved = self.reload().find_gift(puzzle.id)
+        self.assertEqual(saved.category(), "Пъзел")
 
     def test_data_survives_restart(self):
         self.workshop.write_letter(self.child, ["1", "2"])
@@ -127,7 +136,8 @@ class WorkshopTests(unittest.TestCase):
         reloaded = self.reload()
         child = reloaded.find_child(1)
         self.assertEqual(child.behavior, 1)
-        self.assertEqual([gift.name for gift in child.wishes], ["Влакче", "Приказки"])
+        names = [gift.name for gift in child.wishes]
+        self.assertEqual(names, ["Влакче", "Приказки"])
         self.assertIs(child.wishes[0], reloaded.find_gift(1))
 
     def test_broken_file_raises_value_error(self):
@@ -137,9 +147,10 @@ class WorkshopTests(unittest.TestCase):
             self.reload()
 
     def test_days_until_christmas(self):
-        self.assertEqual(Workshop.days_until_christmas(date(2026, 12, 10)), 15)
-        self.assertEqual(Workshop.days_until_christmas(date(2026, 12, 25)), 0)
-        self.assertEqual(Workshop.days_until_christmas(date(2026, 12, 26)), 364)
+        days = Workshop.days_until_christmas
+        self.assertEqual(days(date(2026, 12, 10)), 15)
+        self.assertEqual(days(date(2026, 12, 25)), 0)
+        self.assertEqual(days(date(2026, 12, 26)), 364)
 
 
 if __name__ == "__main__":

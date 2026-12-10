@@ -13,8 +13,9 @@ def list_gifts():
     # e.g. /gifts?category=Книга&sort=price
     category = request.args.get("category", "")
     sort = request.args.get("sort", "")
+    gifts = workshop.gifts_in_category(category, sort == "price")
     return render_template("gifts/list.html",
-                           gifts=workshop.gifts_in_category(category, sort == "price"),
+                           gifts=gifts,
                            categories=workshop.categories(),
                            selected=category,
                            sort=sort)

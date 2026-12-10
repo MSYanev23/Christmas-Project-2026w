@@ -12,15 +12,25 @@
     {% endif %}
   </h1>
 
-  {# The advent calendar. Past days are open; today's door opens on click. #}
+  {# The advent calendar. Past days are open; today's door opens on click
+     and shows today's news in the diary below. Closed doors shake and say
+     how long to wait. The checkbox stands before both sections, so the
+     CSS can reach the door and the diary when it is ticked. #}
+  {% if diary and diary[0].is_today %}
+    <input type="checkbox" id="door-today" class="door-toggle"
+           aria-label="Отвори прозорчето за {{ diary[0].day }} декември">
+  {% endif %}
   <section class="advent" aria-label="Коледен календар">
     {% for door in doors %}
       {% if door.state == "today" %}
-        <input type="checkbox" id="door-today" class="door-toggle">
         <label for="door-today" class="door door-today" data-day="{{ door.day }}"
                title="Отвори днешното прозорче">
+      {% elif door.state == "closed" %}
+        {% set wait = "Още 1 ден" if door.wait == 1 else "Още " ~ door.wait ~ " дни" %}
+        <div class="door door-closed" data-day="{{ door.day }}" tabindex="0"
+             data-wait="{{ wait }}" title="{{ wait }}">
       {% else %}
-        <div class="door door-{{ door.state }}" data-day="{{ door.day }}">
+        <div class="door door-open" data-day="{{ door.day }}">
       {% endif %}
           <span class="door-inside" aria-hidden="true">{{ icon(door.surprise) }}</span>
           <span class="door-face">{{ door.day }}</span>
@@ -39,4 +49,21 @@
     <a href="{{ url_for('main.report') }}">{{ report.gift_count }} подаръка за {{ report.total_hours }} часа</a>,
     а шейната вече знае <a href="{{ url_for('main.route') }}">маршрута си</a>.
   </p>
+
+  {% if diary %}
+    <section class="diary">
+      <h2>{{ icon("book") }} Дневник на работилницата</h2>
+      {% if diary[0].is_today %}
+        <p class="diary-hint">Отвори днешното прозорче, за да прочетеш новините за {{ diary[0].day }} декември.</p>
+      {% endif %}
+      <ol class="diary-list">
+        {% for entry in diary %}
+          <li class="diary-entry{% if entry.is_today %} diary-today{% endif %}">
+            <span class="diary-day">{{ entry.day }} дек.</span>
+            <span class="diary-note">{{ entry.note }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
 {% endblock %}

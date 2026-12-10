@@ -1126,14 +1126,73 @@ button:hover,
   pointer-events: none;
 }
 
-.door-toggle:checked + .door-today .door-face {
+.door-toggle:checked ~ .advent .door-today .door-face {
   transform: rotateY(-72deg);
   animation: none;
 }
 
-.door-toggle:focus-visible + .door-today {
+.door-toggle:focus-visible ~ .advent .door-today {
   outline-color: var(--gold);
   outline-width: 5px;
+}
+
+/* a closed door is locked: it rattles when clicked and says how long
+   to wait (the text comes from data-wait in the template) */
+.door-closed {
+  cursor: pointer;
+}
+
+.door-closed:focus .door-face {
+  animation: rattle 0.5s ease-in-out;
+}
+
+.door-closed:focus {
+  outline: none;
+}
+
+.door-closed:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.door-closed::after {
+  content: attr(data-wait);
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(100% - 0.6rem);
+  padding: 0.2rem 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--pine);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.4rem);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.door-closed:focus::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes rattle {
+  20% {
+    transform: rotateY(-6deg);
+  }
+  40% {
+    transform: rotateY(3deg);
+  }
+  60% {
+    transform: rotateY(-4deg);
+  }
+  80% {
+    transform: rotateY(1deg);
+  }
 }
 
 @keyframes glow {
@@ -1149,10 +1208,76 @@ button:hover,
   font-size: 1.1rem;
 }
 
+/* ----- the workshop diary: the news behind the opened doors ----------- */
+
+.diary-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diary-entry {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--scroll-dash);
+}
+
+.diary-day {
+  font-family: var(--font-title);
+  color: var(--accent);
+  text-align: right;
+}
+
+.diary-note {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+/* today's news is a secret until today's door is opened */
+.diary-today {
+  display: none;
+}
+
+.door-toggle:checked ~ .diary .diary-today {
+  display: grid;
+  background: var(--surface-soft);
+  animation: news-in 0.6s ease-out;
+}
+
+.door-toggle:checked ~ .diary .diary-hint {
+  display: none;
+}
+
+.diary-hint {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+@keyframes news-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .door-face {
     transition: none;
     animation: none !important;
+  }
+
+  .door-closed::after {
+    transition: none;
+  }
+
+  .door-toggle:checked ~ .diary .diary-today {
+    animation: none;
   }
 
   .stamp,

@@ -18,6 +18,11 @@ from models.gift import GIFT_TYPES, Coal
 from models.sleigh import Sleigh
 
 
+def count_text(number, one, many):
+    """'1 дете', '5 деца' - Bulgarian uses another word form for one."""
+    return f"{number} {one if number == 1 else many}"
+
+
 class Workshop:
     DEED_GOOD = "good"
     DEED_BAD = "bad"
@@ -33,6 +38,15 @@ class Workshop:
                       "sleigh", "snowflake", "lollipop", "hat", "bear",
                       "book", "sparkle", "chocolate", "bow", "cupcake",
                       "house", "bauble", "cane", "mug", "tree"]
+
+    # News for quiet days, when the workshop has less news than days.
+    QUIET_DAYS = [
+        "Елфите пият какао и пеят коледни песни.",
+        "Елените тренират за дългия полет.",
+        "Дядо Коледа проверява списъка за втори път.",
+        "Сръчко смазва плъзгачите на шейната.",
+        "Навън вали сняг и работилницата е затрупана.",
+    ]
 
     def __init__(self, storage):
         self.__storage = storage
@@ -264,7 +278,8 @@ class Workshop:
 
         Every door has a state: "open" (the day has passed), "today" or
         "closed". Outside December all doors are closed; after Christmas
-        all of them are open.
+        all of them are open. A closed door also says in how many days
+        it opens ("wait").
         """
         today = today or date.today()
         doors = []
@@ -275,10 +290,84 @@ class Workshop:
                 state = "today"
             else:
                 state = "open"
-            doors.append({"day": day,
-                          "state": state,
-                          "surprise": Workshop.DOOR_SURPRISES[day - 1]})
+            door = {"day": day,
+                    "state": state,
+                    "surprise": Workshop.DOOR_SURPRISES[day - 1]}
+            if state == "closed":
+                door["wait"] = (date(today.year, 12, day) - today).days
+            doors.append(door)
         return doors
+
+    def workshop_news(self):
+        """25 lines of news, one for every door of the advent calendar.
+
+        The news follows the real data like a story of December: first
+        the letters arrive, then the elves make the gifts and the naughty
+        children get coal, and in the last days before Christmas the
+        sleigh is loaded and the route is ready. Quiet days fill the gap
+        when there is less news than days. Day 25 is always Christmas.
+        """
+        report = self.report()
+        elves = report["elves"]
+
+        story = []
+        for child in self.__children:
+            story.append(f"Пристигна писмото на {child.name} от {child.city}.")
+        for entry in report["deliveries"]:
+            child = entry["child"]
+            if not child.is_nice:
+                continue
+            for gift in entry["gifts"]:
+                # The same rule as assign_to_elves(): the first elf who
+                # can make the gift (polymorphism: Elf or HelperElf).
+                elf = next(elf for elf in elves if elf.can_make(gift))
+                story.append(
+                    f"{elf.name} прави подарък за {child.name}: {gift.name}.")
+        for child in report["naughty"]:
+            story.append(f"{child.name} ще получи въглен "
+                         f"(поведение: {child.behavior}).")
+
+        ending = []
+        if report["gift_count"]:
+            sleigh = report["sleigh"]
+            ending.append(f"Шейната е натоварена: {sleigh.total_kg} "
+                          f"от {sleigh.max_kg} кг.")
+        left = len(report["left_behind"])
+        if left == 1:
+            ending.append("Не се побра 1 подарък. Ще има втори курс.")
+        elif left:
+            ending.append(f"Не се побраха {left} подаръка. "
+                          f"Ще има втори курс.")
+        cities = [stop["city"] for stop in self.route()]
+        if cities:
+            ending.append(f"Маршрутът е готов: {', '.join(cities)}.")
+
+        # Days 1-24: the story, then quiet days, then the ending.
+        room = 24 - len(ending)
+        news = story[:room]
+        for index in range(room - len(news)):
+            news.append(Workshop.QUIET_DAYS[index % len(Workshop.QUIET_DAYS)])
+        news.extend(ending)
+        gifts = count_text(report["gift_count"], "подарък", "подаръка")
+        children = count_text(report["children_count"], "дете", "деца")
+        news.append(f"Весела Коледа! Шейната носи {gifts} на {children}.")
+        return news
+
+    def advent_diary(self, today=None):
+        """The news of the days that are already open, newest first.
+
+        Each entry is {"day", "note", "is_today"}. Outside December
+        (before it) the diary is empty; after Christmas it is complete.
+        """
+        today = today or date.today()
+        if today.month != 12:
+            return []
+        news = self.workshop_news()
+        last_day = min(today.day, 25)
+        return [{"day": day,
+                 "note": news[day - 1],
+                 "is_today": day == today.day}
+                for day in range(last_day, 0, -1)]
 
     @staticmethod
     def days_until_christmas(today=None):

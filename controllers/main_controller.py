@@ -21,6 +21,7 @@ def index():
     return render_template("index.html",
                            days_left=workshop.days_until_christmas(),
                            doors=workshop.advent_calendar(),
+                           diary=workshop.advent_diary(),
                            report=workshop.report())
 
 

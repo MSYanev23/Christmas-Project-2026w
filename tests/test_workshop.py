@@ -162,6 +162,34 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(states(date(2026, 12, 25))[25], "today")
         self.assertEqual(set(states(date(2026, 12, 27)).values()), {"open"})
 
+    def test_closed_doors_say_when_they_open(self):
+        doors = Workshop.advent_calendar(date(2026, 12, 10))
+        waits = {door["day"]: door.get("wait") for door in doors}
+        self.assertEqual(waits[11], 1)
+        self.assertEqual(waits[25], 15)
+        self.assertIsNone(waits[9])            # open doors do not wait
+
+    def test_workshop_news_tells_the_story_of_december(self):
+        self.workshop.write_letter(self.child, [str(self.toy.id)])
+        naughty = self.workshop.add_child("Стефан", "8", "Варна")
+        self.workshop.record_deed(naughty, "bad")
+        news = self.workshop.workshop_news()
+        self.assertEqual(len(news), 25)
+        self.assertEqual(news[0], "Пристигна писмото на Мария от София.")
+        self.assertIn("Тинка прави подарък за Мария: Влакче.", news)
+        self.assertIn("Стефан ще получи въглен (поведение: -1).", news)
+        self.assertEqual(news[23], "Маршрутът е готов: Варна, София.")
+        self.assertTrue(news[24].startswith("Весела Коледа!"))
+
+    def test_advent_diary_shows_open_days_newest_first(self):
+        diary = self.workshop.advent_diary(date(2026, 12, 3))
+        self.assertEqual([entry["day"] for entry in diary], [3, 2, 1])
+        self.assertTrue(diary[0]["is_today"])
+        self.assertFalse(diary[1]["is_today"])
+        self.assertEqual(self.workshop.advent_diary(date(2026, 11, 30)), [])
+        self.assertEqual(len(self.workshop.advent_diary(date(2026, 12, 28))),
+                         25)
+
     def test_days_until_christmas(self):
         days = Workshop.days_until_christmas
         self.assertEqual(days(date(2026, 12, 10)), 15)

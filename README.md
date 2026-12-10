@@ -40,7 +40,7 @@ Then open **http://127.0.0.1:5000** in the browser. Stop the server with
 
 ```bash
 python test_models.py      # console check of the models, prints [OK] / [FAIL]
-python -m unittest         # 41 automated tests (tests/ folder)
+python -m unittest         # 50 automated tests (tests/ folder)
 ```
 
 ### Data
@@ -60,7 +60,7 @@ git checkout data/workshop.json
 
 | Method    | Address                  | What it does                                        |
 |-----------|--------------------------|-----------------------------------------------------|
-| GET       | `/`                      | Home page with a countdown to Christmas             |
+| GET       | `/`                      | Advent calendar, countdown and workshop diary       |
 | GET       | `/gifts`                 | Gift catalog (`?category=Книга`, `?sort=price`)     |
 | GET, POST | `/gifts/new`             | Form for a new gift                                 |
 | GET       | `/children`              | List of children                                    |
@@ -70,6 +70,7 @@ git checkout data/workshop.json
 | GET, POST | `/children/<id>/letter`  | Letter to Santa: choose up to 3 gifts               |
 | GET       | `/report`                | Workshop report, elves and sleigh                   |
 | GET       | `/route`                 | Sleigh route: children grouped by city              |
+| POST      | `/theme`                 | Switch the theme: automatic → dark → light          |
 
 ---
 
@@ -86,11 +87,15 @@ git checkout data/workshop.json
 │   ├── sleigh.py           # Sleigh (bonus)
 │   └── elf.py              # Elf, HelperElf (bonus)
 ├── controllers/            # CONTROLLER - Flask Blueprints, no business logic
-│   ├── main_controller.py  # /, /report, /route
+│   ├── main_controller.py  # /, /report, /route, /theme
 │   ├── gift_controller.py  # /gifts ...
 │   └── child_controller.py # /children ...
 ├── templates/              # VIEW - Jinja2 templates, no calculations
-├── static/style.css        # the whole Christmas design
+│   └── _icons.html         # icon() and gift_icon() macros
+├── static/
+│   ├── style.css           # the whole Christmas design
+│   ├── icons.svg           # all icons, drawn for this project
+│   └── fonts/              # Yeseva One and Bad Script (+ their licenses)
 ├── data/workshop.json      # the saved data
 ├── test_models.py          # console check of the models
 └── tests/                  # unittest tests (bonus)
@@ -105,6 +110,10 @@ The three rules of MVC are kept everywhere:
   shows its message with `flash()`.
 - **Templates** only show ready data. Totals, counts, sorting and
   grouping are all done in `Workshop`.
+
+The light / dark theme is the one thing that is not in the model: it is
+only about how the site looks, not about the workshop, so
+`main_controller.switch_theme()` keeps the choice in Flask's `session`.
 
 ---
 
@@ -161,7 +170,8 @@ The three rules of MVC are kept everywhere:
   age check. `Child.add_wish()` and the letter page simply call it on any
   gift.
 - `HelperElf.can_make()` overrides `Elf.can_make()`. The workshop asks
-  every elf the same question in `assign_to_elves()`.
+  every elf the same question in `assign_to_elves()` and when it writes
+  the news of the advent calendar (`workshop_news()`).
 - `from_dict()`: `JsonStorage` and `Workshop.add_gift()` pick the class from
   `GIFT_TYPES` and let it build itself.
 - Special methods: `__str__` (`Gift`, `Child`) and `__lt__` (`Gift`,
@@ -182,5 +192,40 @@ other change.
 | Elves with a specialty share out the work | `models/elf.py`, `Workshop.assign_to_elves()`, report page |
 | Sleigh route grouped by city | `Workshop.route()`, `/route` |
 | Sorting with `__lt__` | `Gift.__lt__`, `/gifts?sort=price` |
-| Automated tests with `unittest` | `tests/` (41 tests) |
+| Automated tests with `unittest` | `tests/` (50 tests) |
 | New kind of gift without changing `Workshop` | `Puzzle` in `models/gift.py` |
+
+---
+
+## Design
+
+The site looks like a Christmas **advent calendar**: pine green, berry red,
+gold and snow white. It is plain HTML and CSS: **no JavaScript**, no CSS
+framework and nothing loaded from the internet.
+
+- **Home:** an advent calendar with 25 doors in mixed order. Past doors
+  stand open, today's door opens on click, and a closed door rattles and
+  says how many days are left. Under the calendar, the **workshop diary**
+  shows one piece of news for every opened day, written from the real data
+  (`Workshop.workshop_news()`): letters arrive, elves make the gifts, the
+  sleigh is loaded. Today's news appears when today's door is opened.
+- **Gift catalog:** wrapped presents on wooden shelves. The wrapping paper
+  shows the kind of gift and the height of the box shows its hours of
+  work.
+- **Children:** Santa's list on a paper scroll with "nice" / "naughty"
+  stamps; a child's page has a behaviour scale and gift tags; the letter
+  is written in a lined school notebook.
+- **Forms:** order slips for the workshop; the kind of gift is chosen on
+  tiles with its wrapping paper.
+- **Report:** a ledger, one small wrapped box for every gift and every
+  elf's task, and a load bar for the sleigh.
+- **Dark mode:** follows the computer's setting, or the theme button in
+  the header (automatic → dark → light). Every colour in `style.css` has a
+  light and a dark value (`light-dark()`).
+- **Icons:** drawn for this project in `static/icons.svg` and used with the
+  `icon("name")` macro.
+- **Fonts:** Yeseva One (titles) and Bad Script (handwriting) are stored in
+  `static/fonts`, so the site works offline. Both use the SIL Open Font
+  License; the license files are next to the fonts.
+- Animations (falling snow, doors, stamps) are turned off when the
+  computer asks for reduced motion.

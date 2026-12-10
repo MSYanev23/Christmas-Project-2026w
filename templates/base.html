@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  {# Falling snow behind the page (only decoration, hidden from screen readers). #}
+  <div class="snow" aria-hidden="true">
+    {% for flake in range(14) %}<span>❄</span>{% endfor %}
+  </div>
+
   <header class="site-header">
     <a class="logo" href="{{ url_for('main.index') }}">Работилницата на Дядо Коледа</a>
     {# The link of the current page is marked, so the menu shows where you are. #}

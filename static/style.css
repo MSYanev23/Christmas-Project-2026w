@@ -143,6 +143,8 @@ a:hover {
 /* ----- page: a sheet of paper on snow --------------------------------- */
 
 .content {
+  position: relative;           /* keeps the route path behind the stops */
+  z-index: 0;
   width: calc(100% - 2rem);
   max-width: 940px;
   margin: 2rem auto 3rem;
@@ -513,73 +515,158 @@ button:hover,
   }
 }
 
-/* ----- letter --------------------------------------------------------- */
+/* ----- letter: handwritten on lined school paper --------------------- */
 
 .letter {
   display: flex;
   flex-direction: column;
   max-width: 620px;
+  padding: 1.25rem 1.5rem 1.5rem 3.25rem;
+  background-color: var(--paper);
+  /* the red margin line of a school notebook */
+  background-image: linear-gradient(to right,
+                                    transparent 2.4rem,
+                                    var(--berry-light) 2.4rem,
+                                    var(--berry-light) 2.55rem,
+                                    transparent 2.55rem);
+  border: 1px solid var(--line);
+  box-shadow: 5px 5px 0 var(--gold-light);
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+}
+
+.letter-text {
+  margin: 0;
+  min-height: 2.5rem;
+  padding-top: 0.5rem;
+  border-bottom: 1px solid #c9dbe8;     /* blue notebook lines */
+}
+
+.letter-signature {
+  text-align: right;
 }
 
 .letter-gift {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 2.4rem;
-  border-bottom: 1px solid var(--line);
+  min-height: 2.5rem;
+  border-bottom: 1px solid #c9dbe8;
   cursor: pointer;
 }
 
 .letter-gift input {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.15rem;
+  height: 1.15rem;
   accent-color: var(--berry);
 }
 
+.letter-kind {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .letter-gift.disabled {
-  color: #9aa59f;
+  color: #a3ada7;
+  text-decoration: line-through;
+  text-decoration-color: #c4ccc7;
   cursor: not-allowed;
 }
 
 .letter button {
   align-self: flex-start;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-text);
 }
 
-/* ----- report --------------------------------------------------------- */
+/* ----- report: a ledger with dotted lines ----------------------------- */
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 1rem 0;
+.ledger {
+  max-width: 560px;
+  margin: 1rem 0 0;
+  padding: 1rem 1.5rem;
   border: 3px double var(--gold);
 }
 
-.stat {
-  flex: 1 1 180px;
-  padding: 1rem;
-  text-align: center;
+.ledger div {
+  display: flex;
+  align-items: baseline;
+  padding: 0.3rem 0;
 }
 
-.stat-value {
-  display: block;
+.ledger dt {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+}
+
+/* the dotted line between the name and the value */
+.ledger dt::after {
+  content: "";
+  flex: 1;
+  margin: 0 0.6rem;
+  border-bottom: 2px dotted var(--gold);
+}
+
+.ledger dd {
+  margin: 0;
   font-family: var(--font-title);
-  font-size: 1.8rem;
+  font-size: 1.3rem;
   color: var(--berry);
 }
 
-.stat-label {
-  color: var(--muted);
+/* ----- sleigh route: a dashed path with numbered stops ---------------- */
+
+.route-start {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--pine);
 }
 
-/* ----- sleigh route --------------------------------------------------- */
-
 .route {
-  padding-left: 1.75rem;
+  list-style: none;
+  counter-reset: stop;
+  margin: 0;
+  padding: 0;
+}
+
+.route-stop {
+  position: relative;
+  padding: 0.75rem 0 1rem 3.25rem;
+  counter-increment: stop;
+}
+
+/* the numbered stop */
+.route-stop::before {
+  content: counter(stop);
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--berry);
+  box-shadow: 0 0 0 3px var(--gold);
+  font-family: var(--font-title);
+  color: var(--gold-light);
+}
+
+/* the path of the sleigh between the stops */
+.route-stop::after {
+  content: "";
+  position: absolute;
+  left: calc(1.1rem - 1px);
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--gold);
+  z-index: -1;
 }
 
 .route-stop h2 {
-  margin: 1.25rem 0 0.25rem;
+  margin: 0.4rem 0 0.25rem;
 }
 
 .route-count {

@@ -3,22 +3,16 @@
 {% block title %}Отчет на работилницата{% endblock %}
 
 {% block content %}
-  <h1>📋 Отчет на работилницата</h1>
+  <h1>Отчет на работилницата</h1>
 
-  <div class="stats">
-    <div class="stat">
-      <span class="stat-value">{{ report.total_hours }} ч.</span>
-      <span class="stat-label">общо време за изработка</span>
-    </div>
-    <div class="stat">
-      <span class="stat-value">{{ "%.2f"|format(report.total_price) }} €</span>
-      <span class="stat-label">обща стойност</span>
-    </div>
-    <div class="stat">
-      <span class="stat-value">{{ report.nice_count }} / {{ report.naughty_count }}</span>
-      <span class="stat-label">добри / лоши деца</span>
-    </div>
-  </div>
+  {# A ledger, like the elves' accounts book: name ...... value #}
+  <dl class="ledger">
+    <div><dt>Подаръци за изработка</dt><dd>{{ report.gift_count }}</dd></div>
+    <div><dt>Общо време за изработка</dt><dd>{{ report.total_hours }} ч.</dd></div>
+    <div><dt>Обща стойност</dt><dd>{{ "%.2f"|format(report.total_price) }} €</dd></div>
+    <div><dt>Добри деца</dt><dd>{{ report.nice_count }}</dd></div>
+    <div><dt>Лоши деца</dt><dd>{{ report.naughty_count }}</dd></div>
+  </dl>
 
   <h2>🎁 Подаръци по вид</h2>
   <table class="table">

@@ -3,25 +3,31 @@
 {% block title %}Писмо от {{ child.name }}{% endblock %}
 
 {% block content %}
-  <h1>✉️ Писмо до Дядо Коледа</h1>
-  <p>Мили Дядо Коледа, аз съм {{ child.name }} на {{ child.age }} години от {{ child.city }}.
-     Тази година си пожелавам (най-много {{ child.MAX_WISHES }} подаръка):</p>
+  <h1>Писмо до Дядо Коледа</h1>
+  <p>Отметнете до {{ child.MAX_WISHES }} подаръка. Играчките за по-големи деца не могат да се избират.</p>
 
+  {# The letter is written by hand on lined school paper. #}
   <form method="post" class="letter">
+    <p class="letter-text">Мили Дядо Коледа,</p>
+    <p class="letter-text">аз съм {{ child.name }} на {{ child.age }} години от {{ child.city }}.
+       Тази година си пожелавам:</p>
+
     {% for gift in gifts %}
       {% if gift.is_suitable_for(child.age) %}
         <label class="letter-gift">
           <input type="checkbox" name="gift_ids" value="{{ gift.id }}"
                  {% if gift in child.wishes %}checked{% endif %}>
-          {{ gift.describe() }}
+          {{ gift.name }} <span class="letter-kind">({{ gift.category() }})</span>
         </label>
       {% else %}
         <label class="letter-gift disabled">
           <input type="checkbox" disabled>
-          {{ gift.describe() }} – за по-големи деца
+          {{ gift.name }} <span class="letter-kind">– за по-големи деца</span>
         </label>
       {% endif %}
     {% endfor %}
+
+    <p class="letter-text letter-signature">С обич, {{ child.name }}</p>
 
     <button type="submit">Изпрати писмото</button>
   </form>

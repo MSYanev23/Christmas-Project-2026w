@@ -1,24 +1,24 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon %}
+{% from "_icons.html" import icon, gift_icon %}
 
 {% block title %}Каталог с подаръци{% endblock %}
 
 {% block content %}
   <h1>Каталог с подаръци</h1>
 
-  <p><a class="button" href="{{ url_for('gifts.new_gift') }}">{{ icon("plus") }} Добави подарък</a></p>
+  <p><a class="button" href="{{ url_for('gifts.new_gift', category=selected or None) }}">{{ icon("plus") }} Добави подарък</a></p>
 
-  <nav class="filter">
+  <nav class="filter" aria-label="Вид подарък">
     Покажи:
     <a href="{{ url_for('gifts.list_gifts', sort=sort or None) }}"
-       class="{% if not selected %}active{% endif %}">Всички</a>
+       class="{% if not selected %}active{% endif %}">{{ icon("gift") }} Всички</a>
     {% for category in categories %}
       <a href="{{ url_for('gifts.list_gifts', category=category, sort=sort or None) }}"
-         class="{% if category == selected %}active{% endif %}">{{ category }}</a>
+         class="{% if category == selected %}active{% endif %}">{{ gift_icon(category) }} {{ category }}</a>
     {% endfor %}
   </nav>
 
-  <nav class="filter">
+  <nav class="filter" aria-label="Подреждане">
     Подреди:
     <a href="{{ url_for('gifts.list_gifts', category=selected or None) }}"
        class="{% if sort != 'price' %}active{% endif %}">по ред на добавяне</a>
@@ -26,26 +26,35 @@
        class="{% if sort == 'price' %}active{% endif %}">по цена</a>
   </nav>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Име</th>
-        <th>Вид</th>
-        <th>Цена</th>
-        <th>Изработка</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for gift in gifts %}
-        <tr>
-          <td>{{ gift.name }}</td>
-          <td>{{ gift.category() }}</td>
-          <td>{{ "%.2f"|format(gift.price) }} €</td>
-          <td>{{ gift.production_time() }} ч.</td>
-        </tr>
-      {% else %}
-        <tr><td colspan="4">Няма подаръци от този вид.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <p class="shelf-note">Колкото по-висока е кутията, толкова повече часа работа иска подаръкът.</p>
+
+  {# The shelves of the workshop. Every gift is a wrapped box; the wrapping
+     paper shows its kind and the height of the box shows its hours of work.
+     The label with the details is stuck on the front of the shelf. #}
+  <ul class="shelf">
+    {% for gift in gifts %}
+      <li class="box" data-kind="{{ gift.category() }}"
+          style="--i: {{ loop.index }}; --hours: {{ gift.production_time() }}">
+        <div class="present">
+          <span class="present-bow">{{ icon("bow") }}</span>
+          <span class="price-tag">{{ "%.2f"|format(gift.price) }} €</span>
+        </div>
+        <div class="shelf-label">
+          <span class="shelf-label-name">{{ gift.name }}</span>
+          <span class="shelf-label-info">{{ gift_icon(gift.category()) }} {{ gift.category() }}, {{ gift.details() }}</span>
+          <span class="shelf-label-info">{{ gift.production_time() }} ч. работа</span>
+        </div>
+      </li>
+    {% else %}
+      <li class="shelf-empty">
+        {% if selected %}
+          Няма подаръци от вида „{{ selected }}“.
+          <a href="{{ url_for('gifts.new_gift', category=selected) }}">Добави първия</a>
+        {% else %}
+          Рафтовете са празни.
+          <a href="{{ url_for('gifts.new_gift') }}">Добави първия подарък</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
 {% endblock %}

@@ -80,6 +80,14 @@ class Gift(ABC):
         """
         return True
 
+    def details(self):
+        """One short fact about this kind of gift, shown in the catalog.
+
+        The base class has nothing to add; every kind of gift overrides
+        this method with its own fact (age, pages, grams, pieces).
+        """
+        return ""
+
     def describe(self):
         """One-line description, e.g. 'Влакче (Играчка) – 3 ч.'."""
         return f"{self.name} ({self.category()}) – {self.production_time()} ч."
@@ -109,9 +117,9 @@ class Gift(ABC):
 # OOP principles shown here:
 # - Inheritance: every class below inherits Gift and reuses its code via
 #   super().__init__() and super().to_dict().
-# - Polymorphism: each class gives its own answer to category() and
-#   production_time(), so code can call them on any gift without checking
-#   its type.
+# - Polymorphism: each class gives its own answer to category(),
+#   production_time() and details(), so code can call them on any gift
+#   without checking its type.
 #
 # from_dict() is a classmethod that builds a gift from a dictionary. It
 # is used both when loading JSON and when reading the "new gift" form,
@@ -155,6 +163,12 @@ class Toy(Gift):
         """Overrides Gift: a toy is only for children old enough."""
         return age >= self.min_age
 
+    def details(self):
+        # The youngest child is 1 year old, so "1+" means every child.
+        if self.min_age <= 1:
+            return "за всяка възраст"
+        return f"от {self.min_age} години"
+
     def to_dict(self):
         data = super().to_dict()          # common fields from Gift
         data["min_age"] = self.min_age    # + the Toy-specific field
@@ -195,6 +209,9 @@ class Book(Gift):
     def weight(self):
         return self.pages / 500           # about 1 kg per 500 pages
 
+    def details(self):
+        return f"{self.pages} страници"
+
     def to_dict(self):
         data = super().to_dict()
         data["pages"] = self.pages
@@ -233,6 +250,9 @@ class Sweet(Gift):
 
     def weight(self):
         return self.weight_g / 1000       # grams -> kilograms
+
+    def details(self):
+        return f"{self.weight_g} грама"
 
     def to_dict(self):
         data = super().to_dict()
@@ -275,6 +295,9 @@ class Puzzle(Gift):
 
     def weight(self):
         return self.pieces / 1000         # about 1 kg per 1000 pieces
+
+    def details(self):
+        return f"{self.pieces} части"
 
     def to_dict(self):
         data = super().to_dict()

@@ -7,3 +7,10 @@
 {% macro icon(name) -%}
   <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ name }}"></use></svg>
 {%- endmacro %}
+
+{# The picture for each kind of gift; an unknown kind gets a plain gift box. #}
+{% macro gift_icon(category) -%}
+  {%- set pictures = {"Играчка": "bear", "Книга": "book", "Сладкиш": "candy",
+                      "Пъзел": "puzzle", "Въглен": "coal"} -%}
+  {{ icon(pictures.get(category, "gift")) }}
+{%- endmacro %}

@@ -32,6 +32,8 @@
   --snow: #f3f6f4;
   --paper: #ffffff;
   --ink: #1d2b24;
+  --wood-light: #e9c86f;
+  --wood-dark: #7d5e17;
 
   /* Colours by role. The pages use these names, so dark mode only has
      to change the values here, not every rule below.
@@ -210,6 +212,19 @@ h2 .icon {
   background: var(--pine-dark);
   border-color: var(--gold-light);
   color: var(--on-color);
+}
+
+/* When the header does not fit on one line: logo and theme button on
+   the first line, the menu on its own line below them. */
+@media (max-width: 1080px) {
+  .theme-switch {
+    order: 2;
+  }
+
+  .menu {
+    order: 3;
+    flex-basis: 100%;
+  }
 }
 
 /* ----- page: a sheet of paper on snow --------------------------------- */
@@ -393,6 +408,236 @@ button:hover,
   color: var(--on-color);
 }
 
+/* ----- gift catalog: wrapped presents on wooden shelves --------------- */
+
+.shelf-note {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Every row of the grid is one shelf: room for the presents, the wooden
+   board, and the labels stuck on the front of the board. All rows have
+   the same height, so the boards can be painted as one repeating
+   background - they go on under the empty places of the last row too. */
+.shelf {
+  --room: 12rem;               /* space for the presents and their bows */
+  --board: 0.9rem;
+  --label: 8rem;
+  --row: calc(var(--room) + var(--board) + var(--label));
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-auto-rows: var(--row);
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: repeating-linear-gradient(to bottom,
+      transparent 0 var(--room),
+      var(--wood-light) var(--room),
+      var(--gold-dark) calc(var(--room) + var(--board) * 2 / 3),
+      var(--wood-dark) calc(var(--room) + var(--board)),
+      transparent calc(var(--room) + var(--board)) var(--row));
+}
+
+/* one place on the shelf: the present stands on the board,
+   its label hangs on the front of the board */
+.box {
+  display: grid;
+  grid-template-rows: var(--room) var(--board) var(--label);
+  padding: 0 0.85rem;
+}
+
+/* The wrapped present. More hours of work = a taller box
+   (--hours comes from production_time() in the template). */
+.present {
+  --wrap: var(--berry);
+  --ribbon: var(--gold);
+  position: relative;
+  align-self: end;
+  height: clamp(4rem, 3rem + var(--hours, 2) * 1.75rem, 10rem);
+  background: var(--wrap);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 -0.4rem 0 rgb(0 0 0 / 0.14);   /* shade at the bottom */
+  animation: drop 0.7s ease-out both;
+  animation-delay: calc(var(--i, 1) * 0.06s);
+}
+
+/* the ribbon: one band down, one band across */
+.present::before,
+.present::after {
+  content: "";
+  position: absolute;
+  background: var(--ribbon);
+}
+
+.present::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.9rem;
+  margin-left: -0.45rem;
+}
+
+.present::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.9rem;
+  margin-top: -0.45rem;
+}
+
+.present-bow {
+  position: absolute;
+  top: -1.7rem;
+  left: 50%;
+  margin-left: -1.25rem;
+  line-height: 0;
+}
+
+.present-bow .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: var(--ribbon);
+  /* outline: darker than the ribbon, lighter at night so it stays visible */
+  stroke: light-dark(color-mix(in srgb, var(--ribbon), black 30%),
+                     color-mix(in srgb, var(--ribbon), white 45%));
+  stroke-width: 1.25;
+}
+
+/* the paper label on the front of the shelf */
+.shelf-label {
+  grid-row: 3;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: -0.35rem;          /* stuck over the edge of the board */
+  padding: 0.5rem 0.7rem 0.55rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.08);
+  transform: rotate(-1deg);
+}
+
+.box:nth-child(even) .shelf-label {
+  transform: rotate(0.8deg);
+}
+
+.shelf-label-name {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.shelf-label-info {
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.shelf-label-info .icon {
+  color: var(--icon);
+}
+
+/* the price on a small tag hanging from the corner of the present */
+.price-tag {
+  position: absolute;
+  z-index: 2;
+  top: -0.7rem;
+  right: -0.6rem;
+  padding: 0.15rem 0.55rem 0.2rem 1.35rem;
+  background: var(--surface-soft);
+  clip-path: polygon(0.75rem 0, 100% 0, 100% 100%, 0.75rem 100%, 0 50%);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  color: var(--accent);
+  transform: rotate(10deg);
+  transform-origin: 0.5rem 50%;
+}
+
+.price-tag::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.225rem;
+  border-radius: 50%;
+  background: var(--wrap);
+}
+
+.box:hover .price-tag {
+  animation: tag-swing 0.9s ease-out;
+}
+
+/* the wrapping paper of each kind of gift */
+.box[data-kind="Играчка"] .present {
+  --wrap: radial-gradient(var(--gold) 0.16rem, transparent 0.19rem) 0 0 / 1rem 1rem,
+          var(--berry);
+}
+
+.box[data-kind="Книга"] .present {
+  --wrap: repeating-linear-gradient(90deg, transparent 0 0.75rem,
+                                    rgb(212 167 60 / 0.45) 0.75rem 0.85rem),
+          var(--pine);
+  --ribbon: var(--berry);
+}
+
+.box[data-kind="Сладкиш"] .present {
+  --wrap: repeating-linear-gradient(-45deg, #f2c4c8 0 0.5rem, #ffffff 0.5rem 1rem);
+  --ribbon: var(--pine);
+}
+
+.box[data-kind="Пъзел"] .present {
+  --wrap: conic-gradient(var(--gold) 25%, #e5c169 0 50%,
+                         var(--gold) 0 75%, #e5c169 0) 0 0 / 1.4rem 1.4rem;
+  --ribbon: var(--pine);
+}
+
+/* an empty shelf, with a link to fill it */
+.shelf-empty {
+  grid-column: 1 / -1;
+  align-self: start;
+  padding: calc(var(--room) / 2 - 1rem) 1rem 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-0.35rem);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes tag-swing {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+
 /* ----- tables: framed in gold like the calendar board ----------------- */
 
 .table {
@@ -477,7 +722,8 @@ button:hover,
   right: -0.9rem;
   height: 1.1rem;
   border-radius: 999px;
-  background: linear-gradient(to bottom, #e9c86f, var(--gold-dark) 55%, #7d5e17);
+  background: linear-gradient(to bottom, var(--wood-light), var(--gold-dark) 55%,
+                              var(--wood-dark));
 }
 
 .scroll::before {
@@ -912,7 +1158,9 @@ button:hover,
   .stamp,
   .meter-mark,
   .tag,
-  .flash {
+  .flash,
+  .present,
+  .box:hover .price-tag {
     animation: none;
   }
 
@@ -1113,6 +1361,18 @@ button:hover,
 
   .scroll {
     padding: 1rem;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shelf {
+    --label: 9.5rem;             /* narrower labels need more lines */
+  }
+
+  .box {
+    padding: 0 0.5rem;
   }
 
   .scroll-row {

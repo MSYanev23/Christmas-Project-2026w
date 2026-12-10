@@ -30,6 +30,15 @@ class GiftTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Puzzle(5, "Пъзел", 10, 0)
 
+    def test_each_kind_has_its_own_details(self):
+        self.assertEqual(Toy(1, "Дрон", 120, 12).details(), "от 12 години")
+        self.assertEqual(Toy(1, "Мече", 22, 1).details(), "за всяка възраст")
+        self.assertEqual(Book(2, "Приказки", 15, 320).details(),
+                         "320 страници")
+        self.assertEqual(Sweet(3, "Меденки", 9, 400).details(), "400 грама")
+        self.assertEqual(Puzzle(4, "Карта", 25, 1000).details(), "1000 части")
+        self.assertEqual(Coal().details(), "")     # from the base class
+
     def test_describe_and_str(self):
         toy = Toy(1, "Влакче", 30, 3)
         self.assertEqual(toy.describe(), "Влакче (Играчка) – 3 ч.")

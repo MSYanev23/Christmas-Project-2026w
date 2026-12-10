@@ -154,6 +154,9 @@ The three rules of MVC are kept everywhere:
     for all gifts.
   - `Sleigh.add()` calls `gift.weight()`.
   - The templates call `gift.describe()`.
+- `Gift.details()` returns an empty text; every kind overrides it with its
+  own fact ("от 3 години", "320 страници", "150 грама", "500 части"). The
+  catalog shows `gift.details()` for any gift.
 - `Gift.is_suitable_for(age)` returns `True`; `Toy` overrides it with an
   age check. `Child.add_wish()` and the letter page simply call it on any
   gift.

@@ -96,3 +96,9 @@ body {
 .form button {
   margin-top: 1rem;
 }
+
+.deeds {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}

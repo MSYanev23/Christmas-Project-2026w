@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Няма такава страница{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>❄️ Страницата не е намерена</h1>
+    <p>Дори елфите не могат да я открият. Върнете се към
+       <a href="{{ url_for('main.index') }}">началната страница</a>.</p>
+  </section>
+{% endblock %}

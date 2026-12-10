@@ -97,3 +97,138 @@ class Gift(ABC):
     def __lt__(self, other):
         """Compare gifts by price, so sorted(gifts) orders them cheapest first."""
         return self.price < other.price
+
+
+# =====================================================================
+# Concrete gifts.
+#
+# OOP principles shown here:
+# - Inheritance: every class below inherits Gift and reuses its code via
+#   super().__init__() and super().to_dict().
+# - Polymorphism: each class gives its own answer to category() and
+#   production_time(), so code can call them on any gift without checking
+#   its type.
+#
+# from_dict() is a classmethod that builds a gift from a dictionary. It
+# is used both when loading JSON and when reading the "new gift" form,
+# so every class knows how to read its own specific fields.
+# =====================================================================
+
+
+class Toy(Gift):
+    """A toy. Some toys are only for children above a minimum age."""
+
+    def __init__(self, gift_id, name, price, min_age):
+        super().__init__(gift_id, name, price)
+        self.min_age = min_age
+
+    @property
+    def min_age(self):
+        return self.__min_age
+
+    @min_age.setter
+    def min_age(self, value):
+        value = to_number(value, "Минимална възраст")
+        if not isinstance(value, int) or value < 0:
+            raise ValueError("Минималната възраст трябва да е цяло число ≥ 0.")
+        self.__min_age = value
+
+    def category(self):
+        return "Играчка"
+
+    def production_time(self):
+        return 3
+
+    def is_suitable_for(self, age):
+        """Overrides Gift: a toy is only for children old enough."""
+        return age >= self.min_age
+
+    def to_dict(self):
+        data = super().to_dict()          # common fields from Gift
+        data["min_age"] = self.min_age    # + the Toy-specific field
+        return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["id"], data["name"], data["price"], data["min_age"])
+
+
+class Book(Gift):
+    """A book. Thicker books take longer to make."""
+
+    def __init__(self, gift_id, name, price, pages):
+        super().__init__(gift_id, name, price)
+        self.pages = pages
+
+    @property
+    def pages(self):
+        return self.__pages
+
+    @pages.setter
+    def pages(self, value):
+        value = to_number(value, "Брой страници")
+        if not isinstance(value, int) or value <= 0:
+            raise ValueError("Броят страници трябва да е цяло положително число.")
+        self.__pages = value
+
+    def category(self):
+        return "Книга"
+
+    def production_time(self):
+        return 1 + self.pages // 100
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["pages"] = self.pages
+        return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["id"], data["name"], data["price"], data["pages"])
+
+
+class Sweet(Gift):
+    """A sweet treat, described by its weight in grams."""
+
+    def __init__(self, gift_id, name, price, weight_g):
+        super().__init__(gift_id, name, price)
+        self.weight_g = weight_g
+
+    @property
+    def weight_g(self):
+        return self.__weight_g
+
+    @weight_g.setter
+    def weight_g(self, value):
+        value = to_number(value, "Тегло (г)")
+        if value <= 0:
+            raise ValueError("Теглото трябва да е положително число.")
+        self.__weight_g = value
+
+    def category(self):
+        return "Сладкиш"
+
+    def production_time(self):
+        return 0.5
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["weight_g"] = self.weight_g
+        return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["id"], data["name"], data["price"], data["weight_g"])
+
+
+class Coal(Gift):
+    """What naughty children get. Free, and never part of the catalog."""
+
+    def __init__(self):
+        super().__init__(0, "Въглен", 0)
+
+    def category(self):
+        return "Въглен"
+
+    def production_time(self):
+        return 0.1

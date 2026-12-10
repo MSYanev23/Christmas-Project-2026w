@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Писмо от {{ child.name }}{% endblock %}
+
+{% block content %}
+  <h1>✉️ Писмо до Дядо Коледа</h1>
+  <p>Мили Дядо Коледа, аз съм {{ child.name }} на {{ child.age }} години от {{ child.city }}.
+     Тази година си пожелавам (най-много {{ child.MAX_WISHES }} подаръка):</p>
+
+  <form method="post" class="letter">
+    {% for gift in gifts %}
+      {% if gift.is_suitable_for(child.age) %}
+        <label class="letter-gift">
+          <input type="checkbox" name="gift_ids" value="{{ gift.id }}"
+                 {% if gift in child.wishes %}checked{% endif %}>
+          {{ gift.describe() }}
+        </label>
+      {% else %}
+        <label class="letter-gift disabled">
+          <input type="checkbox" disabled>
+          {{ gift.describe() }} – за по-големи деца
+        </label>
+      {% endif %}
+    {% endfor %}
+
+    <button type="submit">Изпрати писмото</button>
+  </form>
+
+  <p><a href="{{ url_for('children.detail', child_id=child.id) }}">← Назад към {{ child.name }}</a></p>
+{% endblock %}

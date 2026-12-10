@@ -102,3 +102,14 @@ body {
   gap: 0.5rem;
   margin: 1rem 0;
 }
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 500px;
+}
+
+.letter-gift.disabled {
+  color: #999;
+}

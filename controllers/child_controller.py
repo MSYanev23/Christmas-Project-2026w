@@ -47,3 +47,21 @@ def deed(child_id):
     except ValueError as error:
         flash(str(error), "error")
     return redirect(url_for("children.detail", child_id=child.id))
+
+
+@children_bp.route("/<int:child_id>/letter", methods=["GET", "POST"])
+def letter(child_id):
+    child = workshop.find_child(child_id)
+    if child is None:
+        abort(404)
+    if request.method == "POST":
+        try:
+            # The model checks the rules (max 3 wishes, age limits).
+            workshop.write_letter(child, request.form.getlist("gift_ids"))
+            flash("Писмото е изпратено до Дядо Коледа! ✉️", "success")
+            return redirect(url_for("children.detail", child_id=child.id))
+        except ValueError as error:
+            flash(str(error), "error")
+            return redirect(url_for("children.letter", child_id=child.id))
+    return render_template("children/letter.html", child=child,
+                           gifts=workshop.gifts)

@@ -3,36 +3,29 @@
 {% block title %}Деца{% endblock %}
 
 {% block content %}
-  <h1>Деца, които са писали на Дядо Коледа</h1>
+  <h1>Списъкът на Дядо Коледа</h1>
+  <p>Децата, които са писали писма. Добрите получават подаръците си, а лошите – въглен.</p>
 
   <p><a class="button" href="{{ url_for('children.new_child') }}">➕ Добави дете</a></p>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Име</th>
-        <th>Възраст</th>
-        <th>Град</th>
-        <th>Статус</th>
-      </tr>
-    </thead>
-    <tbody>
+  {# A paper scroll. Every row gets a stamp; --i makes the stamps land one by one. #}
+  <div class="scroll">
+    <ul class="scroll-list">
       {% for child in children %}
-        <tr>
-          <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
-          <td>{{ child.age }}</td>
-          <td>{{ child.city }}</td>
-          <td>
+        <li style="--i: {{ loop.index }}">
+          <a class="scroll-row" href="{{ url_for('children.detail', child_id=child.id) }}">
+            <span class="scroll-name">{{ child.name }}</span>
+            <span class="scroll-meta">{{ child.age }} г., {{ child.city }}</span>
             {% if child.is_nice %}
-              <span class="badge badge-nice">😇 добро дете</span>
+              <span class="stamp stamp-nice">Добро</span>
             {% else %}
-              <span class="badge badge-naughty">😈 лошо дете</span>
+              <span class="stamp stamp-naughty">Лошо</span>
             {% endif %}
-          </td>
-        </tr>
+          </a>
+        </li>
       {% else %}
-        <tr><td colspan="4">Все още няма деца.</td></tr>
+        <li class="scroll-empty">Списъкът е празен. Добавете първото дете.</li>
       {% endfor %}
-    </tbody>
-  </table>
+    </ul>
+  </div>
 {% endblock %}

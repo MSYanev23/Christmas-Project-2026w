@@ -351,6 +351,150 @@ button:hover,
   margin-top: 1.25rem;
 }
 
+/* ----- children list: Santa's list on a paper scroll ------------------ */
+
+.scroll {
+  position: relative;
+  max-width: 640px;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 2rem;
+  background: linear-gradient(to right, #f4efe2, var(--paper) 12%,
+                              var(--paper) 88%, #f4efe2);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* the wooden rolls at the top and the bottom of the scroll */
+.scroll::before,
+.scroll::after {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  right: -0.9rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #e9c86f, var(--gold-dark) 55%, #7d5e17);
+}
+
+.scroll::before {
+  top: -0.6rem;
+}
+
+.scroll::after {
+  bottom: -0.6rem;
+}
+
+.scroll-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scroll-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px dashed #d8cfb8;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.scroll-row:hover {
+  background: var(--snow);
+}
+
+.scroll-row:hover .scroll-name {
+  color: var(--berry);
+}
+
+.scroll-name {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--pine);
+}
+
+/* dotted line between the name and the city, like in the report */
+.scroll-meta {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.scroll-meta::before {
+  content: "";
+  flex: 1;
+  margin-right: 0.6rem;
+  border-bottom: 2px dotted var(--gold);
+}
+
+.scroll-empty {
+  padding: 1rem 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+}
+
+/* rubber stamps: they land on the paper one after another */
+.stamp {
+  display: inline-block;
+  min-width: 5.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 3px double;
+  border-radius: 6px;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;      /* stamps are always in capitals */
+  opacity: 0.9;
+  transform: rotate(-8deg);
+  animation: stamp 0.45s ease-out both;
+  animation-delay: calc(var(--i, 1) * 0.15s + 0.2s);
+}
+
+.stamp-nice {
+  color: var(--pine);
+  border-color: var(--pine);
+}
+
+.stamp-naughty {
+  color: var(--berry);
+  border-color: var(--berry);
+  transform: rotate(6deg);
+  animation-name: stamp-naughty;
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-20deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.92) rotate(-8deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes stamp-naughty {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(18deg);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.92) rotate(6deg);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1) rotate(6deg);
+  }
+}
+
 /* ----- child page ----------------------------------------------------- */
 
 .deeds {
@@ -512,6 +656,10 @@ button:hover,
   .door-face {
     transition: none;
     animation: none !important;
+  }
+
+  .stamp {
+    animation: none;
   }
 }
 
@@ -703,6 +851,19 @@ button:hover,
 
   .door-face {
     font-size: 1.5rem;
+  }
+
+  .scroll {
+    padding: 1rem;
+  }
+
+  .scroll-row {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .scroll-meta::before {
+    display: none;
   }
 
   .table th,

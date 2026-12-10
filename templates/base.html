@@ -8,13 +8,19 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="{{ url_for('main.index') }}">🎅 Работилницата на Дядо Коледа</a>
+    <a class="logo" href="{{ url_for('main.index') }}">Работилницата на Дядо Коледа</a>
+    {# The link of the current page is marked, so the menu shows where you are. #}
     <nav class="menu">
-      <a href="{{ url_for('main.index') }}">Начало</a>
-      <a href="{{ url_for('gifts.list_gifts') }}">Подаръци</a>
-      <a href="{{ url_for('children.list_children') }}">Деца</a>
-      <a href="{{ url_for('main.report') }}">Отчет</a>
-      <a href="{{ url_for('main.route') }}">Маршрут</a>
+      <a href="{{ url_for('main.index') }}"
+         {% if request.endpoint == 'main.index' %}aria-current="page"{% endif %}>Начало</a>
+      <a href="{{ url_for('gifts.list_gifts') }}"
+         {% if request.blueprint == 'gifts' %}aria-current="page"{% endif %}>Подаръци</a>
+      <a href="{{ url_for('children.list_children') }}"
+         {% if request.blueprint == 'children' %}aria-current="page"{% endif %}>Деца</a>
+      <a href="{{ url_for('main.report') }}"
+         {% if request.endpoint == 'main.report' %}aria-current="page"{% endif %}>Отчет</a>
+      <a href="{{ url_for('main.route') }}"
+         {% if request.endpoint == 'main.route' %}aria-current="page"{% endif %}>Маршрут</a>
     </nav>
   </header>
 
@@ -28,6 +34,6 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer">🎄 Весела Коледа от елфите! 🎄</footer>
+  <footer class="site-footer">Весела Коледа от елфите! 🎄</footer>
 </body>
 </html>

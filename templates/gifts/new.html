@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Нов подарък{% endblock %}
+
+{% block content %}
+  <h1>➕ Нов подарък</h1>
+
+  <nav class="filter">
+    Вид подарък:
+    {% for category in categories %}
+      <a href="{{ url_for('gifts.new_gift', category=category) }}"
+         class="{% if category == selected %}active{% endif %}">{{ category }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if fields %}
+    <form method="post" class="form">
+      <input type="hidden" name="category" value="{{ selected }}">
+
+      <label for="name">Име</label>
+      <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+
+      <label for="price">Цена (€)</label>
+      <input id="price" name="price" type="number" min="0" step="0.01"
+             value="{{ form.get('price', '') }}" required>
+
+      {% for name, label, step in fields %}
+        <label for="{{ name }}">{{ label }}</label>
+        <input id="{{ name }}" name="{{ name }}" type="number" min="0" step="{{ step }}"
+               value="{{ form.get(name, '') }}" required>
+      {% endfor %}
+
+      <button type="submit">Добави {{ selected|lower }}</button>
+    </form>
+  {% else %}
+    <p>Изберете какъв подарък искате да добавите.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('gifts.list_gifts') }}">← Към каталога</a></p>
+{% endblock %}

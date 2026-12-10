@@ -50,6 +50,10 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(len(self.workshop.gifts_in_category()), 3)
         self.assertEqual(self.workshop.gifts_in_category("Няма такава"), [])
 
+    def test_extra_fields(self):
+        self.assertEqual([field[0] for field in Workshop.extra_fields("Книга")], ["pages"])
+        self.assertEqual(Workshop.extra_fields("Няма такава"), [])
+
     def test_find_child(self):
         self.assertIs(self.workshop.find_child(1), self.child)
         self.assertIsNone(self.workshop.find_child(99))

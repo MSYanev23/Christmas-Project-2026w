@@ -112,11 +112,16 @@ class Gift(ABC):
 # from_dict() is a classmethod that builds a gift from a dictionary. It
 # is used both when loading JSON and when reading the "new gift" form,
 # so every class knows how to read its own specific fields.
+#
+# EXTRA_FIELDS lists the fields specific to each class as
+# (field name, label, step) - the "new gift" form shows them.
 # =====================================================================
 
 
 class Toy(Gift):
     """A toy. Some toys are only for children above a minimum age."""
+
+    EXTRA_FIELDS = [("min_age", "Минимална възраст (години)", "1")]
 
     def __init__(self, gift_id, name, price, min_age):
         super().__init__(gift_id, name, price)
@@ -156,6 +161,8 @@ class Toy(Gift):
 class Book(Gift):
     """A book. Thicker books take longer to make."""
 
+    EXTRA_FIELDS = [("pages", "Брой страници", "1")]
+
     def __init__(self, gift_id, name, price, pages):
         super().__init__(gift_id, name, price)
         self.pages = pages
@@ -189,6 +196,8 @@ class Book(Gift):
 
 class Sweet(Gift):
     """A sweet treat, described by its weight in grams."""
+
+    EXTRA_FIELDS = [("weight_g", "Тегло (г)", "any")]
 
     def __init__(self, gift_id, name, price, weight_g):
         super().__init__(gift_id, name, price)

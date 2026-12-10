@@ -5,6 +5,8 @@
 {% block content %}
   <h1>🎁 Каталог с подаръци</h1>
 
+  <p><a class="button" href="{{ url_for('gifts.new_gift') }}">➕ Добави подарък</a></p>
+
   <nav class="filter">
     Покажи:
     <a href="{{ url_for('gifts.list_gifts') }}"

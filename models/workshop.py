@@ -53,6 +53,14 @@ class Workshop:
         """All kinds of gifts that can be added to the catalog."""
         return list(GIFT_TYPES)
 
+    @staticmethod
+    def extra_fields(category):
+        """Fields specific to a gift category (empty list if unknown)."""
+        gift_class = GIFT_TYPES.get(category)
+        if gift_class is None:
+            return []
+        return gift_class.EXTRA_FIELDS
+
     def gifts_in_category(self, category=None):
         """Catalog filtered by category; no category means all gifts."""
         if not category:

@@ -108,6 +108,18 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(route[2]["gift_count"], 2)
         self.assertEqual(route[2]["deliveries"][0]["child"], self.child)
 
+    def test_new_gift_kind_works_without_workshop_changes(self):
+        puzzle = self.workshop.add_gift(
+            "Пъзел", {"name": "Карта на света", "price": "25", "pieces": "1000"})
+        self.workshop.write_letter(self.child, [str(puzzle.id)])
+        report = self.workshop.report()
+        self.assertEqual(report["by_category"], {"Пъзел": 1})
+        self.assertEqual(report["total_hours"], 3)
+        self.assertEqual(report["sleigh"].total_kg, 1)
+        helper = report["elves"][-1]
+        self.assertEqual(helper.tasks, [puzzle])     # the helper elf makes it
+        self.assertEqual(self.reload().find_gift(puzzle.id).category(), "Пъзел")
+
     def test_data_survives_restart(self):
         self.workshop.write_letter(self.child, ["1", "2"])
         self.workshop.record_deed(self.child, "good")

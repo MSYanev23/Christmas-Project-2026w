@@ -2,7 +2,7 @@
 
 import unittest
 
-from models.gift import GIFT_TYPES, Book, Coal, Gift, Sweet, Toy
+from models.gift import GIFT_TYPES, Book, Coal, Gift, Puzzle, Sweet, Toy
 
 
 class GiftTests(unittest.TestCase):
@@ -20,6 +20,15 @@ class GiftTests(unittest.TestCase):
         self.assertEqual(Coal().category(), "Въглен")
         self.assertEqual(Coal().production_time(), 0.1)
         self.assertEqual(Coal().price, 0)
+
+    def test_puzzle_is_a_new_kind_of_gift(self):
+        puzzle = Puzzle(4, "Карта на света", 25, 1000)
+        self.assertEqual(puzzle.category(), "Пъзел")
+        self.assertEqual(puzzle.production_time(), 3)
+        self.assertEqual(puzzle.weight(), 1)
+        self.assertIs(GIFT_TYPES["Пъзел"], Puzzle)
+        with self.assertRaises(ValueError):
+            Puzzle(5, "Пъзел", 10, 0)
 
     def test_describe_and_str(self):
         toy = Toy(1, "Влакче", 30, 3)
@@ -57,7 +66,7 @@ class GiftTests(unittest.TestCase):
 
     def test_to_dict_and_from_dict_round_trip(self):
         for gift in [Toy(1, "Влакче", 30, 3), Book(2, "Приказки", 15.5, 250),
-                     Sweet(3, "Шоколад", 4, 100)]:
+                     Sweet(3, "Шоколад", 4, 100), Puzzle(4, "Карта", 25, 500)]:
             data = gift.to_dict()
             copy = GIFT_TYPES[data["category"]].from_dict(data)
             self.assertEqual(copy.to_dict(), data)

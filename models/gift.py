@@ -243,6 +243,48 @@ class Sweet(Gift):
         return cls(data["id"], data["name"], data["price"], data["weight_g"])
 
 
+class Puzzle(Gift):
+    """A jigsaw puzzle. Added later to show the power of polymorphism:
+    the workshop, the report, the sleigh and the elves work with it
+    without a single change - only this class and one line in GIFT_TYPES.
+    """
+
+    EXTRA_FIELDS = [("pieces", "Брой части", "1")]
+
+    def __init__(self, gift_id, name, price, pieces):
+        super().__init__(gift_id, name, price)
+        self.pieces = pieces
+
+    @property
+    def pieces(self):
+        return self.__pieces
+
+    @pieces.setter
+    def pieces(self, value):
+        value = to_number(value, "Брой части")
+        if not isinstance(value, int) or value <= 0:
+            raise ValueError("Броят части трябва да е цяло положително число.")
+        self.__pieces = value
+
+    def category(self):
+        return "Пъзел"
+
+    def production_time(self):
+        return 1 + self.pieces // 500
+
+    def weight(self):
+        return self.pieces / 1000         # about 1 kg per 1000 pieces
+
+    def to_dict(self):
+        data = super().to_dict()
+        data["pieces"] = self.pieces
+        return data
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["id"], data["name"], data["price"], data["pieces"])
+
+
 class Coal(Gift):
     """What naughty children get. Free, and never part of the catalog."""
 
@@ -266,4 +308,5 @@ GIFT_TYPES = {
     "Играчка": Toy,
     "Книга": Book,
     "Сладкиш": Sweet,
+    "Пъзел": Puzzle,
 }

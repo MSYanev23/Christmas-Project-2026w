@@ -66,6 +66,10 @@ class Gift(ABC):
     def production_time(self):
         """Return how many hours the elves need to make this gift."""
 
+    @abstractmethod
+    def weight(self):
+        """Return the weight in kilograms (used when loading the sleigh)."""
+
     # ----- common behaviour, shared by all subclasses ------------------
 
     def is_suitable_for(self, age):
@@ -144,6 +148,9 @@ class Toy(Gift):
     def production_time(self):
         return 3
 
+    def weight(self):
+        return 1
+
     def is_suitable_for(self, age):
         """Overrides Gift: a toy is only for children old enough."""
         return age >= self.min_age
@@ -184,6 +191,9 @@ class Book(Gift):
     def production_time(self):
         return 1 + self.pages // 100
 
+    def weight(self):
+        return self.pages / 500           # about 1 kg per 500 pages
+
     def to_dict(self):
         data = super().to_dict()
         data["pages"] = self.pages
@@ -220,6 +230,9 @@ class Sweet(Gift):
     def production_time(self):
         return 0.5
 
+    def weight(self):
+        return self.weight_g / 1000       # grams -> kilograms
+
     def to_dict(self):
         data = super().to_dict()
         data["weight_g"] = self.weight_g
@@ -241,6 +254,9 @@ class Coal(Gift):
 
     def production_time(self):
         return 0.1
+
+    def weight(self):
+        return 0.5
 
 
 # Registry: category name -> class. Used to rebuild gifts from JSON and

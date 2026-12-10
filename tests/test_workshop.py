@@ -93,6 +93,12 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(report["by_category"],
                          {"Играчка": 1, "Книга": 1, "Въглен": 1})
 
+    def test_report_loads_the_sleigh(self):
+        self.workshop.write_letter(self.child, ["1", "2"])   # 1 kg + 0.5 kg
+        report = self.workshop.report()
+        self.assertEqual(report["sleigh"].total_kg, 1.5)
+        self.assertEqual(report["left_behind"], [])
+
     def test_route_groups_children_by_city(self):
         self.workshop.write_letter(self.child, ["1", "2"])
         self.workshop.add_child("Иван", 9, "Варна")

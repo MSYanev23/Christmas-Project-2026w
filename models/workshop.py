@@ -14,11 +14,13 @@ from datetime import date
 
 from models.child import Child
 from models.gift import GIFT_TYPES, Coal
+from models.sleigh import Sleigh
 
 
 class Workshop:
     DEED_GOOD = "good"
     DEED_BAD = "bad"
+    SLEIGH_MAX_KG = 6
 
     def __init__(self, storage):
         self.__storage = storage
@@ -165,6 +167,8 @@ class Workshop:
             category = gift.category()           # polymorphism: each class
             by_category[category] = by_category.get(category, 0) + 1   # answers
 
+        sleigh, left_behind = self.load_sleigh(deliveries)
+
         nice = [child for child in self.__children if child.is_nice]
         naughty = [child for child in self.__children if not child.is_nice]
         return {
@@ -176,7 +180,25 @@ class Workshop:
             "total_hours": round(sum(gift.production_time() for gift in all_gifts), 1),
             "total_price": round(sum(gift.price for gift in all_gifts), 2),
             "by_category": by_category,
+            "sleigh": sleigh,
+            "left_behind": left_behind,
         }
+
+    def load_sleigh(self, deliveries):
+        """Put as many gifts as fit into the sleigh.
+
+        Returns the sleigh and a list of {"child", "gift"} that did not fit
+        (they wait for a second trip).
+        """
+        sleigh = Sleigh(Workshop.SLEIGH_MAX_KG)
+        left_behind = []
+        for entry in deliveries:
+            for gift in entry["gifts"]:
+                try:
+                    sleigh.add(gift)
+                except ValueError:
+                    left_behind.append({"child": entry["child"], "gift": gift})
+        return sleigh, left_behind
 
     def route(self):
         """Sleigh route: children grouped by city, cities in A-Z order.

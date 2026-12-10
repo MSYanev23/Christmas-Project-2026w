@@ -34,6 +34,20 @@
     </tbody>
   </table>
 
+  <h2>🛷 Шейната</h2>
+  <p>Товар: <strong>{{ report.sleigh.total_kg }} кг</strong> от {{ report.sleigh.max_kg }} кг
+     (свободни {{ report.sleigh.free_kg }} кг).</p>
+  {% if report.left_behind %}
+    <p>Не се побраха и чакат втори курс:</p>
+    <ul class="deliveries">
+      {% for entry in report.left_behind %}
+        <li>{{ entry.gift.name }} ({{ entry.gift.weight() }} кг) – за {{ entry.child.name }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Всички подаръци се побират с един курс. 🎉</p>
+  {% endif %}
+
   <h2>😇 Добри деца – получават подаръците от писмото си</h2>
   <ul class="deliveries">
     {% for entry in report.deliveries if entry.child.is_nice %}

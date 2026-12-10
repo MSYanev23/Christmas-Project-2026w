@@ -232,3 +232,13 @@ class Coal(Gift):
 
     def production_time(self):
         return 0.1
+
+
+# Registry: category name -> class. Used to rebuild gifts from JSON and
+# to create the right kind of gift from the "new gift" form.
+# A new kind of gift only needs its class and one line here.
+GIFT_TYPES = {
+    "Играчка": Toy,
+    "Книга": Book,
+    "Сладкиш": Sweet,
+}

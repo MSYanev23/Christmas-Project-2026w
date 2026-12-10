@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Ново дете{% endblock %}
+
+{% block content %}
+  <h1>➕ Ново дете</h1>
+
+  <form method="post" class="form">
+    <label for="name">Име</label>
+    <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+
+    <label for="age">Възраст (1–14 години)</label>
+    <input id="age" name="age" type="number" min="1" max="14" step="1"
+           value="{{ form.get('age', '') }}" required>
+
+    <label for="city">Град</label>
+    <input id="city" name="city" value="{{ form.get('city', '') }}" required>
+
+    <button type="submit">Добави дете</button>
+  </form>
+
+  <p><a href="{{ url_for('children.list_children') }}">← Към всички деца</a></p>
+{% endblock %}

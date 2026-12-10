@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Деца{% endblock %}
+
+{% block content %}
+  <h1>🧒 Деца, които са писали на Дядо Коледа</h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Име</th>
+        <th>Възраст</th>
+        <th>Град</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for child in children %}
+        <tr>
+          <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
+          <td>{{ child.age }}</td>
+          <td>{{ child.city }}</td>
+          <td>
+            {% if child.is_nice %}
+              <span class="badge badge-nice">😇 добро дете</span>
+            {% else %}
+              <span class="badge badge-naughty">😈 лошо дете</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">Все още няма деца.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

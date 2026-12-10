@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ child.name }}{% endblock %}
+
+{% block content %}
+  <h1>{{ child.name }}, {{ child.age }} г., {{ child.city }}</h1>
+
+  <p>
+    Поведение: <strong>{{ child.behavior }}</strong> точки –
+    {% if child.is_nice %}
+      <span class="badge badge-nice">😇 добро дете</span>
+    {% else %}
+      <span class="badge badge-naughty">😈 лошо дете</span>
+    {% endif %}
+  </p>
+
+  <h2>✉️ Писмо до Дядо Коледа</h2>
+  <ul class="wishes">
+    {% for gift in child.wishes %}
+      <li>{{ gift.describe() }}</li>
+    {% else %}
+      <li>Все още няма желания.</li>
+    {% endfor %}
+  </ul>
+
+  <p><a href="{{ url_for('children.list_children') }}">← Към всички деца</a></p>
+{% endblock %}

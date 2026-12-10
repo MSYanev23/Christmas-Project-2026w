@@ -34,6 +34,29 @@
   --muted: #5c6b63;
   --line: #dde5e0;
 
+  /* Colours by role. The pages use these names; dark mode only has to
+     change the values here, not every rule below. */
+  --bg: var(--snow);                    /* page background */
+  --surface: var(--paper);              /* the sheet, inputs, letters */
+  --surface-soft: var(--gold-light);    /* table headers, gift tags */
+  --text: var(--ink);
+  --heading: var(--pine);               /* titles, links, names */
+  --accent: var(--berry);               /* red text: prices, naughty */
+  --on-color: #ffffff;                  /* text on red or green buttons */
+  --input-border: #b8c6be;
+  --success-bg: var(--pine-light);
+  --success-text: var(--pine-dark);
+  --success-border: var(--pine);
+  --error-bg: var(--berry-light);
+  --error-text: var(--berry-dark);
+  --flake: #c3d3ca;
+  --scroll-edge: #f4efe2;
+  --scroll-dash: #d8cfb8;
+  --notebook-line: #c9dbe8;
+  --notebook-margin: var(--berry-light);
+  --disabled: #a3ada7;
+  --disabled-line: #c4ccc7;
+
   --font-title: "Yeseva One", Georgia, serif;
   --font-hand: "Bad Script", "Segoe Print", cursive;
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
@@ -49,8 +72,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--snow);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-text);
   font-size: 1rem;
   line-height: 1.55;
@@ -60,7 +83,7 @@ h1,
 h2 {
   font-family: var(--font-title);
   font-weight: normal;          /* Yeseva One is already heavy */
-  color: var(--pine);
+  color: var(--heading);
   line-height: 1.2;
 }
 
@@ -79,13 +102,13 @@ p {
 }
 
 a {
-  color: var(--pine);
+  color: var(--heading);
   text-decoration-color: var(--gold);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--berry);
+  color: var(--accent);
 }
 
 :focus-visible {
@@ -109,7 +132,7 @@ a:hover {
 .logo {
   font-family: var(--font-title);
   font-size: 1.5rem;
-  color: var(--paper);
+  color: var(--on-color);
   text-decoration: none;
 }
 
@@ -131,7 +154,7 @@ a:hover {
 }
 
 .menu a:hover {
-  color: var(--paper);
+  color: var(--on-color);
   border-bottom-color: var(--pine-light);
 }
 
@@ -149,7 +172,7 @@ a:hover {
   max-width: 940px;
   margin: 2rem auto 3rem;
   padding: 2rem 2.5rem 2.5rem;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 4px solid var(--berry);
 }
@@ -179,9 +202,9 @@ a:hover {
 }
 
 .flash-success {
-  background: var(--pine-light);
-  border-color: var(--pine);
-  color: var(--pine-dark);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
 
 .flash-success::before {
@@ -189,9 +212,9 @@ a:hover {
 }
 
 .flash-error {
-  background: var(--berry-light);
-  border-color: var(--berry);
-  color: var(--berry-dark);
+  background: var(--error-bg);
+  border-color: var(--accent);
+  color: var(--error-text);
 }
 
 .flash-error::before {
@@ -218,7 +241,7 @@ a:hover {
 .snow span {
   position: absolute;
   top: -2rem;
-  color: #c3d3ca;
+  color: var(--flake);
   animation: snowfall linear infinite;
 }
 
@@ -259,7 +282,7 @@ button,
   border: 2px solid var(--berry);
   border-radius: 4px;
   background: var(--berry);
-  color: var(--paper);
+  color: var(--on-color);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -270,7 +293,7 @@ button:hover,
 .button:hover {
   background: var(--berry-dark);
   border-color: var(--berry-dark);
-  color: var(--paper);
+  color: var(--on-color);
 }
 
 .button-good {
@@ -284,13 +307,13 @@ button:hover,
 }
 
 .button-bad {
-  background: var(--paper);
-  color: var(--berry);
+  background: var(--surface);
+  color: var(--accent);
 }
 
 .button-bad:hover {
   background: var(--berry);
-  color: var(--paper);
+  color: var(--on-color);
 }
 
 /* ----- filter links (gift kinds, sorting) ----------------------------- */
@@ -318,7 +341,7 @@ button:hover,
 .filter a.active {
   background: var(--pine);
   border-color: var(--pine);
-  color: var(--paper);
+  color: var(--on-color);
 }
 
 /* ----- tables: framed in gold like the calendar board ----------------- */
@@ -340,13 +363,13 @@ button:hover,
 .table th {
   font-family: var(--font-title);
   font-weight: normal;
-  color: var(--pine);
-  background: var(--gold-light);
+  color: var(--heading);
+  background: var(--surface-soft);
   border-bottom: 1px solid var(--gold);
 }
 
 .table tbody tr:hover {
-  background: var(--snow);
+  background: var(--bg);
 }
 
 /* ----- forms ---------------------------------------------------------- */
@@ -366,9 +389,10 @@ button:hover,
 .form input,
 .form select {
   padding: 0.55rem 0.65rem;
-  border: 1px solid #b8c6be;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
-  background: var(--paper);
+  background: var(--surface);
+  color: inherit;
   font: inherit;
 }
 
@@ -388,8 +412,9 @@ button:hover,
   max-width: 640px;
   margin: 2.5rem 0 1.5rem;
   padding: 1.25rem 2rem;
-  background: linear-gradient(to right, #f4efe2, var(--paper) 12%,
-                              var(--paper) 88%, #f4efe2);
+  background: linear-gradient(to right, var(--scroll-edge),
+                              var(--surface) 12%, var(--surface) 88%,
+                              var(--scroll-edge));
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
 }
@@ -425,23 +450,23 @@ button:hover,
   align-items: center;
   gap: 0.75rem;
   padding: 0.7rem 0.25rem;
-  border-bottom: 1px dashed #d8cfb8;
-  color: var(--ink);
+  border-bottom: 1px dashed var(--scroll-dash);
+  color: var(--text);
   text-decoration: none;
 }
 
 .scroll-row:hover {
-  background: var(--snow);
+  background: var(--bg);
 }
 
 .scroll-row:hover .scroll-name {
-  color: var(--berry);
+  color: var(--accent);
 }
 
 .scroll-name {
   font-family: var(--font-hand);
   font-size: 1.45rem;
-  color: var(--pine);
+  color: var(--heading);
 }
 
 /* dotted line between the name and the city, like in the report */
@@ -484,13 +509,13 @@ button:hover,
 }
 
 .stamp-nice {
-  color: var(--pine);
-  border-color: var(--pine);
+  color: var(--heading);
+  border-color: var(--heading);
 }
 
 .stamp-naughty {
-  color: var(--berry);
-  border-color: var(--berry);
+  color: var(--accent);
+  border-color: var(--accent);
   transform: rotate(6deg);
   animation-name: stamp-naughty;
 }
@@ -585,9 +610,9 @@ button:hover,
   margin: -1.2rem 0 0 -1.2rem;
   border: 3px solid var(--gold);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--surface);
   font-family: var(--font-title);
-  color: var(--pine);
+  color: var(--heading);
   animation: slide-from-middle 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
@@ -625,7 +650,7 @@ button:hover,
   flex-direction: column;
   min-width: 11rem;
   padding: 0.6rem 1rem 0.7rem 2.4rem;
-  background: var(--gold-light);
+  background: var(--surface-soft);
   border: 1px solid var(--gold);
   /* the shape of a gift tag: the left side is cut off at the corners */
   clip-path: polygon(1.2rem 0, 100% 0, 100% 100%, 1.2rem 100%, 0 50%);
@@ -644,14 +669,14 @@ button:hover,
   height: 0.6rem;
   margin-top: -0.3rem;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--surface);
   box-shadow: 0 0 0 2px var(--gold);
 }
 
 .tag-name {
   font-family: var(--font-hand);
   font-size: 1.2rem;
-  color: var(--pine);
+  color: var(--heading);
 }
 
 .tag-info {
@@ -711,7 +736,7 @@ button:hover,
   position: relative;
   aspect-ratio: 1;
   perspective: 700px;               /* makes the opening door look 3D */
-  background: var(--paper);         /* what you see behind the door */
+  background: var(--surface);       /* what you see behind the door */
 }
 
 /* a few doors are bigger, like on a real calendar; they stretch to
@@ -734,7 +759,7 @@ button:hover,
   display: grid;
   place-items: center;
   font-size: 2rem;
-  box-shadow: inset 0 0 0 2px var(--gold-light);
+  box-shadow: inset 0 0 0 2px var(--surface-soft);
 }
 
 .door[data-day="25"] .door-inside {
@@ -853,15 +878,15 @@ button:hover,
   flex-direction: column;
   max-width: 620px;
   padding: 1.25rem 1.5rem 1.5rem 3.25rem;
-  background-color: var(--paper);
+  background-color: var(--surface);
   /* the red margin line of a school notebook */
   background-image: linear-gradient(to right,
                                     transparent 2.4rem,
-                                    var(--berry-light) 2.4rem,
-                                    var(--berry-light) 2.55rem,
+                                    var(--notebook-margin) 2.4rem,
+                                    var(--notebook-margin) 2.55rem,
                                     transparent 2.55rem);
   border: 1px solid var(--line);
-  box-shadow: 5px 5px 0 var(--gold-light);
+  box-shadow: 5px 5px 0 var(--surface-soft);
   font-family: var(--font-hand);
   font-size: 1.15rem;
 }
@@ -870,7 +895,7 @@ button:hover,
   margin: 0;
   min-height: 2.5rem;
   padding-top: 0.5rem;
-  border-bottom: 1px solid #c9dbe8;     /* blue notebook lines */
+  border-bottom: 1px solid var(--notebook-line);   /* blue lines */
 }
 
 .letter-signature {
@@ -882,7 +907,7 @@ button:hover,
   align-items: center;
   gap: 0.6rem;
   min-height: 2.5rem;
-  border-bottom: 1px solid #c9dbe8;
+  border-bottom: 1px solid var(--notebook-line);
   cursor: pointer;
 }
 
@@ -898,9 +923,9 @@ button:hover,
 }
 
 .letter-gift.disabled {
-  color: #a3ada7;
+  color: var(--disabled);
   text-decoration: line-through;
-  text-decoration-color: #c4ccc7;
+  text-decoration-color: var(--disabled-line);
   cursor: not-allowed;
 }
 
@@ -943,7 +968,7 @@ button:hover,
   margin: 0;
   font-family: var(--font-title);
   font-size: 1.3rem;
-  color: var(--berry);
+  color: var(--accent);
 }
 
 /* ----- sleigh route: a dashed path with numbered stops ---------------- */
@@ -952,7 +977,7 @@ button:hover,
   margin: 1.5rem 0 0;
   font-family: var(--font-title);
   font-size: 1.2rem;
-  color: var(--pine);
+  color: var(--heading);
 }
 
 .route {

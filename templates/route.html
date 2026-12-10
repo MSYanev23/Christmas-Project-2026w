@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}Маршрут на шейната{% endblock %}
 
@@ -6,7 +7,7 @@
   <h1>Маршрут на шейната</h1>
   <p>Шейната тръгва от Северния полюс и спира във всеки град по азбучен ред.</p>
 
-  <p class="route-start">🛷 Северният полюс</p>
+  <p class="route-start">{{ icon("sleigh") }} Северният полюс</p>
   <ol class="route">
     {% for stop in stops %}
       <li class="route-stop">

@@ -24,12 +24,15 @@ class Workshop:
     SLEIGH_MAX_KG = 6
 
     # Advent calendar: the doors are mixed up, like on a real calendar,
-    # and behind every door there is a small surprise.
+    # and behind every door there is a small surprise - the name of a
+    # picture in static/icons.svg (day 1 = "snowman" ... day 25 = "tree").
     DOOR_ORDER = [7, 15, 1, 22, 10, 25, 18, 3, 12, 6, 20, 9, 14,
                   2, 24, 17, 11, 19, 5, 21, 8, 13, 16, 4, 23]
-    DOOR_SURPRISES = ["⛄", "🍪", "🦌", "🔔", "🧦", "🕯️", "🍬", "⭐", "🧤",
-                      "🎶", "🛷", "❄️", "🍭", "🎅", "🧸", "📚", "🌟", "🍫",
-                      "🎀", "🧁", "🏠", "🪀", "🌰", "👼", "🎄"]
+    DOOR_SURPRISES = ["snowman", "cookie", "reindeer", "bell", "sock",
+                      "candle", "candy", "star", "mitten", "music",
+                      "sleigh", "snowflake", "lollipop", "hat", "bear",
+                      "book", "sparkle", "chocolate", "bow", "cupcake",
+                      "house", "bauble", "cane", "mug", "tree"]
 
     def __init__(self, storage):
         self.__storage = storage

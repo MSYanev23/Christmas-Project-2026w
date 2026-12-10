@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}Деца{% endblock %}
 
@@ -6,7 +7,7 @@
   <h1>Списъкът на Дядо Коледа</h1>
   <p>Децата, които са писали писма. Добрите получават подаръците си, а лошите – въглен.</p>
 
-  <p><a class="button" href="{{ url_for('children.new_child') }}">➕ Добави дете</a></p>
+  <p><a class="button" href="{{ url_for('children.new_child') }}">{{ icon("plus") }} Добави дете</a></p>
 
   {# A paper scroll. Every row gets a stamp; --i makes the stamps land one by one. #}
   <div class="scroll">

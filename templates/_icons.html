@@ -1,0 +1,9 @@
+{#
+  icon("name") draws one icon from static/icons.svg.
+  Icons are decoration, so screen readers skip them - the text next to
+  them already says what they mean.
+  Use in a template with:  {% from "_icons.html" import icon %}
+#}
+{% macro icon(name) -%}
+  <svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}

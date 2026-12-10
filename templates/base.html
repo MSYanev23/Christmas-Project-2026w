@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% from "_icons.html" import icon %}
 {# The theme chosen with the button; without a choice the site follows the computer. #}
 {% set theme = session.get("theme", "auto") %}
 <html lang="bg" data-theme="{{ theme }}">
@@ -11,7 +12,7 @@
 <body>
   {# Falling snow behind the page (only decoration, hidden from screen readers). #}
   <div class="snow" aria-hidden="true">
-    {% for flake in range(14) %}<span>❄</span>{% endfor %}
+    {% for flake in range(14) %}<span>{{ icon("snowflake") }}</span>{% endfor %}
   </div>
 
   <header class="site-header">
@@ -32,7 +33,7 @@
     <form method="post" action="{{ url_for('main.switch_theme') }}" class="theme-switch">
       <input type="hidden" name="next" value="{{ request.full_path }}">
       <button type="submit" title="Смяна на темата: автоматична → тъмна → светла">
-        {% if theme == "dark" %}🌙 Тъмна{% elif theme == "light" %}☀️ Светла{% else %}🌓 Автоматична{% endif %}
+        {% if theme == "dark" %}{{ icon("moon") }} Тъмна{% elif theme == "light" %}{{ icon("sun") }} Светла{% else %}{{ icon("contrast") }} Автоматична{% endif %}
       </button>
     </form>
   </header>
@@ -47,6 +48,6 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer">Весела Коледа от елфите! 🎄</footer>
+  <footer class="site-footer">{{ icon("tree") }} Весела Коледа от елфите!</footer>
 </body>
 </html>

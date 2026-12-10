@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}Отчет на работилницата{% endblock %}
 
@@ -14,7 +15,7 @@
     <div><dt>Лоши деца</dt><dd>{{ report.naughty_count }}</dd></div>
   </dl>
 
-  <h2>🎁 Подаръци по вид</h2>
+  <h2>{{ icon("gift") }} Подаръци по вид</h2>
   <table class="table">
     <thead>
       <tr><th>Вид</th><th>Брой</th></tr>
@@ -28,7 +29,7 @@
     </tbody>
   </table>
 
-  <h2>🧝 Работа за елфите</h2>
+  <h2>{{ icon("hat") }} Работа за елфите</h2>
   <table class="table">
     <thead>
       <tr><th>Елф</th><th>Специалност</th><th>Подаръци</th><th>Часове</th></tr>
@@ -45,7 +46,7 @@
     </tbody>
   </table>
 
-  <h2>🛷 Шейната</h2>
+  <h2>{{ icon("sleigh") }} Шейната</h2>
   <p>Товар: <strong>{{ report.sleigh.total_kg }} кг</strong> от {{ report.sleigh.max_kg }} кг
      (свободни {{ report.sleigh.free_kg }} кг).</p>
   {% if report.left_behind %}
@@ -56,10 +57,10 @@
       {% endfor %}
     </ul>
   {% else %}
-    <p>Всички подаръци се побират с един курс. 🎉</p>
+    <p>Всички подаръци се побират с един курс.</p>
   {% endif %}
 
-  <h2>😇 Добри деца – получават подаръците от писмото си</h2>
+  <h2>{{ icon("star") }} Добри деца – получават подаръците от писмото си</h2>
   <ul class="deliveries">
     {% for entry in report.deliveries if entry.child.is_nice %}
       <li>
@@ -72,7 +73,7 @@
     {% endfor %}
   </ul>
 
-  <h2>😈 Лоши деца – получават въглен</h2>
+  <h2>{{ icon("coal") }} Лоши деца – получават въглен</h2>
   <ul class="deliveries">
     {% for entry in report.deliveries if not entry.child.is_nice %}
       <li>
@@ -81,7 +82,7 @@
         {% for gift in entry.gifts %}{{ gift.describe() }}{% if not loop.last %}; {% endif %}{% endfor %}
       </li>
     {% else %}
-      <li>Няма лоши деца. 🎉</li>
+      <li>Няма лоши деца.</li>
     {% endfor %}
   </ul>
 {% endblock %}

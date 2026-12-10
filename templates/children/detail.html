@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}{{ child.name }}{% endblock %}
 
@@ -26,11 +27,11 @@
   </div>
 
   <form method="post" action="{{ url_for('children.deed', child_id=child.id) }}" class="deeds">
-    <button name="type" value="good" class="button-good">😇 Добро дело (+1)</button>
-    <button name="type" value="bad" class="button-bad">😈 Лошо дело (−1)</button>
+    <button name="type" value="good" class="button-good">{{ icon("star") }} Добро дело (+1)</button>
+    <button name="type" value="bad" class="button-bad">{{ icon("coal") }} Лошо дело (−1)</button>
   </form>
 
-  <h2>✉️ Писмо до Дядо Коледа</h2>
+  <h2>{{ icon("envelope") }} Писмо до Дядо Коледа</h2>
   <ul class="tags">
     {% for gift in child.wishes %}
       <li class="tag" style="--i: {{ loop.index }}">
@@ -41,7 +42,7 @@
       <li class="tags-empty">Все още няма желания.</li>
     {% endfor %}
   </ul>
-  <p><a class="button" href="{{ url_for('children.letter', child_id=child.id) }}">✉️ Напиши писмо</a></p>
+  <p><a class="button" href="{{ url_for('children.letter', child_id=child.id) }}">{{ icon("envelope") }} Напиши писмо</a></p>
 
   <p><a href="{{ url_for('children.list_children') }}">← Към всички деца</a></p>
 {% endblock %}

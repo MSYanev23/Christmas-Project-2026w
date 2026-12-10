@@ -59,7 +59,7 @@ def letter(child_id):
         try:
             # The model checks the rules (max 3 wishes, age limits).
             workshop.write_letter(child, request.form.getlist("gift_ids"))
-            flash("Писмото е изпратено до Дядо Коледа! ✉️", "success")
+            flash("Писмото е изпратено до Дядо Коледа!", "success")
             return redirect(url_for("children.detail", child_id=child.id))
         except ValueError as error:
             flash(str(error), "error")

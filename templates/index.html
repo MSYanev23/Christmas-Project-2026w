@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block content %}
   <h1 class="home-title">
@@ -21,7 +22,7 @@
       {% else %}
         <div class="door door-{{ door.state }}" data-day="{{ door.day }}">
       {% endif %}
-          <span class="door-inside" aria-hidden="true">{{ door.surprise }}</span>
+          <span class="door-inside" aria-hidden="true">{{ icon(door.surprise) }}</span>
           <span class="door-face">{{ door.day }}</span>
       {% if door.state == "today" %}
         </label>

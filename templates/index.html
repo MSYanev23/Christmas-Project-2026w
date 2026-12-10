@@ -1,19 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="hero">
-    <h1>Добре дошли в работилницата! 🎁</h1>
-    <p>Тук елфите следят кои деца са били добри, какво искат за Коледа
-       и колко работа ги чака.</p>
+  <h1 class="home-title">
+    {% if days_left == 0 %}
+      Коледа е днес!
+    {% elif days_left == 1 %}
+      До Коледа остава 1 ден
+    {% else %}
+      До Коледа остават {{ days_left }} дни
+    {% endif %}
+  </h1>
 
-    <div class="countdown">
-      {% if days_left == 0 %}
-        🎄 Коледа е днес! 🎄
-      {% elif days_left == 1 %}
-        До Коледа остава <strong>1</strong> ден!
+  {# The advent calendar. Past days are open; today's door opens on click. #}
+  <section class="advent" aria-label="Коледен календар">
+    {% for door in doors %}
+      {% if door.state == "today" %}
+        <input type="checkbox" id="door-today" class="door-toggle">
+        <label for="door-today" class="door door-today" data-day="{{ door.day }}"
+               title="Отвори днешното прозорче">
       {% else %}
-        До Коледа остават <strong>{{ days_left }}</strong> дни!
+        <div class="door door-{{ door.state }}" data-day="{{ door.day }}">
       {% endif %}
-    </div>
+          <span class="door-inside" aria-hidden="true">{{ door.surprise }}</span>
+          <span class="door-face">{{ door.day }}</span>
+      {% if door.state == "today" %}
+        </label>
+      {% else %}
+        </div>
+      {% endif %}
+    {% endfor %}
   </section>
+
+  <p class="home-summary">
+    <a href="{{ url_for('children.list_children') }}">{{ report.children_count }} деца</a>
+    са писали на Дядо Коледа: {{ report.nice_count }} добри и {{ report.naughty_count }} лоши.
+    Елфите трябва да направят
+    <a href="{{ url_for('main.report') }}">{{ report.gift_count }} подаръка за {{ report.total_hours }} часа</a>,
+    а шейната вече знае <a href="{{ url_for('main.route') }}">маршрута си</a>.
+  </p>
 {% endblock %}

@@ -23,6 +23,14 @@ class Workshop:
     DEED_BAD = "bad"
     SLEIGH_MAX_KG = 6
 
+    # Advent calendar: the doors are mixed up, like on a real calendar,
+    # and behind every door there is a small surprise.
+    DOOR_ORDER = [7, 15, 1, 22, 10, 25, 18, 3, 12, 6, 20, 9, 14,
+                  2, 24, 17, 11, 19, 5, 21, 8, 13, 16, 4, 23]
+    DOOR_SURPRISES = ["⛄", "🍪", "🦌", "🔔", "🧦", "🕯️", "🍬", "⭐", "🧤",
+                      "🎶", "🛷", "❄️", "🍭", "🎅", "🧸", "📚", "🌟", "🍫",
+                      "🎀", "🧁", "🏠", "🪀", "🌰", "👼", "🎄"]
+
     def __init__(self, storage):
         self.__storage = storage
         self.__children, self.__gifts = storage.load()
@@ -179,8 +187,10 @@ class Workshop:
         return {
             "nice": nice,
             "naughty": naughty,
+            "children_count": len(self.__children),
             "nice_count": len(nice),
             "naughty_count": len(naughty),
+            "gift_count": len(all_gifts),
             "deliveries": deliveries,
             "total_hours": round(
                 sum(gift.production_time() for gift in all_gifts), 1),
@@ -244,6 +254,28 @@ class Workshop:
                 {"child": child, "gifts": gifts})
             stops[child.city]["gift_count"] += len(gifts)
         return [stops[city] for city in sorted(stops)]
+
+    @staticmethod
+    def advent_calendar(today=None):
+        """The 25 doors of the advent calendar, in the order they hang.
+
+        Every door has a state: "open" (the day has passed), "today" or
+        "closed". Outside December all doors are closed; after Christmas
+        all of them are open.
+        """
+        today = today or date.today()
+        doors = []
+        for day in Workshop.DOOR_ORDER:
+            if today.month != 12 or day > today.day:
+                state = "closed"
+            elif day == today.day:
+                state = "today"
+            else:
+                state = "open"
+            doors.append({"day": day,
+                          "state": state,
+                          "surprise": Workshop.DOOR_SURPRISES[day - 1]})
+        return doors
 
     @staticmethod
     def days_until_christmas(today=None):

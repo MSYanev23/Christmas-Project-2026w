@@ -92,6 +92,8 @@ class WorkshopTests(unittest.TestCase):
         report = self.workshop.report()
         self.assertEqual(report["nice"], [self.child])
         self.assertEqual(report["naughty"], [naughty])
+        self.assertEqual(report["children_count"], 2)
+        self.assertEqual(report["gift_count"], 3)
         self.assertEqual(report["nice_count"], 1)
         self.assertEqual(report["naughty_count"], 1)
         self.assertEqual(report["total_hours"], 6.1)     # 3 + 3 + coal 0.1
@@ -145,6 +147,20 @@ class WorkshopTests(unittest.TestCase):
             file.write("{not json")
         with self.assertRaises(ValueError):
             self.reload()
+
+    def test_advent_calendar(self):
+        def states(day):
+            doors = Workshop.advent_calendar(day)
+            return {door["day"]: door["state"] for door in doors}
+
+        december_10 = states(date(2026, 12, 10))
+        self.assertEqual(len(december_10), 25)
+        self.assertEqual(december_10[9], "open")
+        self.assertEqual(december_10[10], "today")
+        self.assertEqual(december_10[11], "closed")
+        self.assertEqual(set(states(date(2026, 11, 30)).values()), {"closed"})
+        self.assertEqual(states(date(2026, 12, 25))[25], "today")
+        self.assertEqual(set(states(date(2026, 12, 27)).values()), {"open"})
 
     def test_days_until_christmas(self):
         days = Workshop.days_until_christmas

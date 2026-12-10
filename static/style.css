@@ -368,26 +368,149 @@ button:hover,
   margin: 0.35rem 0;
 }
 
-/* ----- home page (old countdown, replaced by the calendar later) ------ */
+/* ----- home page: the advent calendar --------------------------------- */
 
-.hero p {
+.home-title {
+  font-size: 2.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.advent {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: dense;            /* fill the gaps left by big doors */
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--pine);
+  border: 6px double var(--gold);
+}
+
+.door {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 700px;               /* makes the opening door look 3D */
+  background: var(--paper);         /* what you see behind the door */
+}
+
+/* a few doors are bigger, like on a real calendar; they stretch to
+   fill the rows made by the small square doors */
+.door[data-day="6"],
+.door[data-day="19"] {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.door[data-day="25"] {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.door-inside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  box-shadow: inset 0 0 0 2px var(--gold-light);
+}
+
+.door[data-day="25"] .door-inside {
+  font-size: 4rem;
+}
+
+.door-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--berry);
+  box-shadow: inset 0 0 0 3px var(--berry-dark),
+              inset 0 0 0 5px var(--gold);
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  color: var(--gold-light);
+  transform-origin: left center;    /* the hinge is on the left */
+  transition: transform 0.7s ease;
+}
+
+.door[data-day="25"] .door-face {
+  font-size: 4.5rem;
+}
+
+/* some doors are green or gold, so the board is not all red */
+.door[data-day="3"] .door-face,
+.door[data-day="10"] .door-face,
+.door[data-day="14"] .door-face,
+.door[data-day="21"] .door-face {
+  background: #2a6047;
+  box-shadow: inset 0 0 0 3px var(--pine-dark),
+              inset 0 0 0 5px var(--gold);
+}
+
+.door[data-day="1"] .door-face,
+.door[data-day="12"] .door-face,
+.door[data-day="17"] .door-face {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--gold-dark);
+  color: var(--berry-dark);
+}
+
+/* days that have passed: the door stands open */
+.door-open .door-face {
+  transform: rotateY(-72deg);
+  opacity: 0.85;
+}
+
+/* today: the door glows and opens when clicked */
+.door-today {
+  cursor: pointer;
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.door-today .door-face {
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+.door-today:hover .door-face {
+  transform: rotateY(-15deg);
+}
+
+.door-toggle {
+  position: absolute;               /* hidden, but still reachable */
+  opacity: 0;                       /* with the keyboard */
+  pointer-events: none;
+}
+
+.door-toggle:checked + .door-today .door-face {
+  transform: rotateY(-72deg);
+  animation: none;
+}
+
+.door-toggle:focus-visible + .door-today {
+  outline-color: var(--gold);
+  outline-width: 5px;
+}
+
+@keyframes glow {
+  50% {
+    box-shadow: inset 0 0 0 3px var(--berry-dark),
+                inset 0 0 0 5px var(--gold),
+                0 0 18px 4px var(--gold);
+  }
+}
+
+.home-summary {
+  margin-top: 1.5rem;
   font-size: 1.1rem;
 }
 
-.countdown {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 1rem 1.5rem;
-  border: 3px double var(--gold);
-  font-family: var(--font-title);
-  font-size: 1.4rem;
-  color: var(--pine);
-}
-
-.countdown strong {
-  font-weight: normal;
-  font-size: 2.4rem;
-  color: var(--berry);
+@media (prefers-reduced-motion: reduce) {
+  .door-face {
+    transition: none;
+    animation: none !important;
+  }
 }
 
 /* ----- letter --------------------------------------------------------- */
@@ -480,8 +603,19 @@ button:hover,
     border-right: none;
   }
 
-  h1 {
+  h1,
+  .home-title {
     font-size: 1.9rem;
+  }
+
+  .advent {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.6rem;
+  }
+
+  .door-face {
+    font-size: 1.5rem;
   }
 
   .table th,

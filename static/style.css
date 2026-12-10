@@ -1,135 +1,498 @@
-/* Basic layout. The full Christmas design comes later. */
+/* =====================================================================
+   Santa's Workshop - Christmas theme.
+   Colours: holly green, berry red, gold and snow white.
+   No external fonts or libraries: everything works offline.
+   ===================================================================== */
+
+:root {
+  --holly: #1e4d3b;
+  --holly-dark: #143628;
+  --holly-light: #e3efe8;
+  --berry: #b3202a;
+  --berry-dark: #8c1820;
+  --berry-light: #f8e1e2;
+  --gold: #c8a13a;
+  --gold-light: #f3e7c4;
+  --snow: #f5f8f6;
+  --white: #ffffff;
+  --ink: #1f2a24;
+  --muted: #5f6d66;
+  --line: #d9e2dc;
+
+  --font-title: "Palatino Linotype", Palatino, "URW Palladio L", "Noto Serif",
+                Georgia, serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+               Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--snow);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.55;
 }
+
+h1,
+h2 {
+  font-family: var(--font-title);
+  color: var(--holly);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 0.75rem;
+}
+
+a {
+  color: var(--holly);
+}
+
+a:hover {
+  color: var(--berry);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ----- header: a green band with a gold ribbon ------------------------ */
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem 2rem;
   padding: 1rem 2rem;
+  background: var(--holly);
+  border-bottom: 6px solid var(--gold);
+  box-shadow: inset 0 -2px 0 var(--berry);
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--gold-light);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .menu a {
-  margin-left: 1rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  color: var(--white);
+  text-decoration: none;
 }
+
+.menu a:hover {
+  background: var(--holly-dark);
+  color: var(--gold-light);
+}
+
+/* ----- page body ------------------------------------------------------ */
 
 .content {
-  max-width: 900px;
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 1rem 2rem;
+  padding: 1.5rem 1.5rem 3rem;
 }
 
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--white);
+  background: var(--holly-dark);
+}
+
+/* ----- flash messages: success and error look clearly different ------- */
+
 .flash {
-  padding: 0.75rem 1rem;
   margin-bottom: 1rem;
-  border-radius: 6px;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
+  border-left: 6px solid;
+  border-radius: 4px;
+  position: relative;
+}
+
+.flash::before {
+  position: absolute;
+  left: 0.9rem;
+  font-weight: bold;
 }
 
 .flash-success {
-  background: #e3f4e6;
-  border: 1px solid #1d7a3a;
+  background: var(--holly-light);
+  border-color: var(--holly);
+  color: var(--holly-dark);
+}
+
+.flash-success::before {
+  content: "✓";
 }
 
 .flash-error {
-  background: #fbe4e4;
-  border: 1px solid #b3202a;
+  background: var(--berry-light);
+  border-color: var(--berry);
+  color: var(--berry-dark);
+}
+
+.flash-error::before {
+  content: "✗";
+}
+
+/* ----- buttons -------------------------------------------------------- */
+
+button,
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--berry);
+  border-radius: 6px;
+  background: var(--berry);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background: var(--berry-dark);
+  border-color: var(--berry-dark);
+  color: var(--white);
+}
+
+.button-good {
+  background: var(--holly);
+  border-color: var(--holly);
+}
+
+.button-good:hover {
+  background: var(--holly-dark);
+  border-color: var(--holly-dark);
+}
+
+.button-bad {
+  background: var(--white);
+  color: var(--berry);
+}
+
+.button-bad:hover {
+  background: var(--berry);
+  color: var(--white);
+}
+
+/* ----- home page: the countdown hangs like a gift tag ----------------- */
+
+.hero {
+  padding: 1rem 0 2rem;
+}
+
+.hero p {
+  max-width: 60ch;
+  font-size: 1.1rem;
+}
+
+.countdown {
+  position: relative;
+  display: inline-block;
+  margin: 3rem 0 0 1rem;
+  padding: 1.25rem 2rem 1.25rem 3rem;
+  background: var(--gold-light);
+  border: 2px dashed var(--gold);
+  border-radius: 6px 40px 40px 6px;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--holly-dark);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+/* the hole of the tag */
+.countdown::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: -0.4rem;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--snow);
+}
+
+/* the red string */
+.countdown::after {
+  content: "";
+  position: absolute;
+  left: 1.35rem;
+  bottom: 50%;
+  width: 2px;
+  height: 3.5rem;
+  margin-bottom: 0.4rem;
+  background: var(--berry);
+  transform: rotate(25deg);
+  transform-origin: bottom center;
+}
+
+.countdown strong {
+  font-size: 3rem;
+  color: var(--berry);
+  vertical-align: -0.15em;
+  padding: 0 0.15em;
+}
+
+/* ----- filter links (gift kinds) -------------------------------------- */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  color: var(--muted);
 }
 
 .filter a {
-  margin-right: 0.5rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  text-decoration: none;
 }
 
 .filter a.active {
-  font-weight: bold;
+  background: var(--holly);
+  border-color: var(--holly);
+  color: var(--white);
 }
+
+/* ----- tables --------------------------------------------------------- */
 
 .table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1rem;
+  background: var(--white);
+  border-top: 3px solid var(--gold);
 }
 
 .table th,
 .table td {
-  padding: 0.5rem;
-  border-bottom: 1px solid #ddd;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
+.table th {
+  font-family: var(--font-title);
+  color: var(--holly);
+}
+
+.table tbody tr:hover {
+  background: var(--snow);
+}
+
+/* ----- nice / naughty badges ------------------------------------------ */
+
 .badge {
-  padding: 0.15rem 0.5rem;
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
   border-radius: 999px;
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .badge-nice {
-  background: #e3f4e6;
-  color: #1d7a3a;
+  background: var(--holly-light);
+  color: var(--holly-dark);
 }
 
 .badge-naughty {
-  background: #fbe4e4;
-  color: #b3202a;
+  background: var(--berry-light);
+  color: var(--berry-dark);
 }
+
+/* ----- forms ---------------------------------------------------------- */
 
 .form {
   display: flex;
   flex-direction: column;
-  max-width: 400px;
   gap: 0.25rem;
+  max-width: 420px;
 }
 
 .form label {
-  margin-top: 0.5rem;
-  font-weight: bold;
+  margin-top: 0.75rem;
+  font-weight: 600;
 }
 
 .form input,
 .form select {
-  padding: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #b9c6be;
+  border-radius: 4px;
+  background: var(--white);
   font: inherit;
 }
 
 .form button {
-  margin-top: 1rem;
+  align-self: flex-start;
+  margin-top: 1.25rem;
 }
+
+/* ----- child page ----------------------------------------------------- */
 
 .deeds {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 1rem 0;
+  margin: 1rem 0 1.5rem;
 }
+
+.wishes {
+  padding-left: 1.25rem;
+}
+
+.wishes li {
+  margin: 0.3rem 0;
+}
+
+/* ----- letter: looks like lined writing paper ------------------------- */
 
 .letter {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  max-width: 500px;
+  max-width: 600px;
+  padding: 1.5rem 1.5rem 1.5rem 3rem;
+  background-color: var(--white);
+  /* the red margin line of school paper */
+  background-image:
+    linear-gradient(to right, transparent 2.2rem, var(--berry-light) 2.2rem,
+                    var(--berry-light) 2.35rem, transparent 2.35rem);
+  border: 1px solid var(--line);
+  box-shadow: 4px 4px 0 var(--gold-light);
+}
+
+.letter-gift {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.4rem;
+  border-bottom: 1px solid var(--line);   /* the lines of the paper */
+  cursor: pointer;
+}
+
+.letter-gift input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--berry);
 }
 
 .letter-gift.disabled {
-  color: #999;
+  color: #9aa59f;
+  cursor: not-allowed;
 }
+
+.letter button {
+  align-self: flex-start;
+  margin-top: 1rem;
+}
+
+/* ----- report --------------------------------------------------------- */
 
 .stats {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
   margin: 1rem 0;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
 }
 
 .stat {
-  flex: 1;
+  flex: 1 1 180px;
   padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
   text-align: center;
+}
+
+.stat + .stat {
+  border-left: 1px dashed var(--gold);
 }
 
 .stat-value {
   display: block;
-  font-size: 1.6rem;
+  font-family: var(--font-title);
+  font-size: 1.8rem;
   font-weight: bold;
+  color: var(--berry);
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.deliveries {
+  padding-left: 1.25rem;
+}
+
+.deliveries li {
+  margin: 0.4rem 0;
+}
+
+/* ----- small screens -------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .countdown {
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+  }
+
+  .stat + .stat {
+    border-left: none;
+    border-top: 1px dashed var(--gold);
+  }
+
+  .table th,
+  .table td {
+    padding: 0.5rem 0.4rem;
+  }
 }

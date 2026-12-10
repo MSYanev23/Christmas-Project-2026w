@@ -68,6 +68,15 @@
                Arial, sans-serif;
 }
 
+/* the theme chosen with the button in the header wins over the computer */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -166,6 +175,22 @@ a:hover {
 .menu a[aria-current="page"] {
   color: var(--gold-light);
   border-bottom-color: var(--gold);
+}
+
+.theme-switch button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-light);
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+.theme-switch button:hover {
+  background: var(--pine-dark);
+  border-color: var(--gold-light);
+  color: var(--on-color);
 }
 
 /* ----- page: a sheet of paper on snow --------------------------------- */

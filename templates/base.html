@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="bg">
+{# The theme chosen with the button; without a choice the site follows the computer. #}
+{% set theme = session.get("theme", "auto") %}
+<html lang="bg" data-theme="{{ theme }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +29,12 @@
       <a href="{{ url_for('main.route') }}"
          {% if request.endpoint == 'main.route' %}aria-current="page"{% endif %}>Маршрут</a>
     </nav>
+    <form method="post" action="{{ url_for('main.switch_theme') }}" class="theme-switch">
+      <input type="hidden" name="next" value="{{ request.full_path }}">
+      <button type="submit" title="Смяна на темата: автоматична → тъмна → светла">
+        {% if theme == "dark" %}🌙 Тъмна{% elif theme == "light" %}☀️ Светла{% else %}🌓 Автоматична{% endif %}
+      </button>
+    </form>
   </header>
 
   <main class="content">

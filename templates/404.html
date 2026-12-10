@@ -1,11 +1,19 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}Няма такава страница{% endblock %}
 
 {% block content %}
-  <section class="hero">
-    <h1>Страницата не е намерена</h1>
-    <p>Дори елфите не могат да я открият. Върнете се към
-       <a href="{{ url_for('main.index') }}">началната страница</a>.</p>
+  {# A calendar door that opens to nothing - only a reindeer looking for it. #}
+  <section class="lost">
+    <div class="door door-open lost-door" aria-hidden="true">
+      <span class="door-inside">{{ icon("reindeer") }}</span>
+      <span class="door-face">404</span>
+    </div>
+    <div>
+      <h1>Зад това прозорче няма нищо</h1>
+      <p>Тази страница не съществува. Дори елените не успяха да я намерят.</p>
+      <p><a class="button" href="{{ url_for('main.index') }}">Към календара</a></p>
+    </div>
   </section>
 {% endblock %}

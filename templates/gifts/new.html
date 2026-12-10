@@ -1,39 +1,52 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon, gift_icon %}
 
 {% block title %}Нов подарък{% endblock %}
 
 {% block content %}
   <h1>Нов подарък</h1>
 
-  <nav class="filter">
-    Вид подарък:
+  {# First the kind of gift: every tile shows the wrapping paper of its kind. #}
+  <nav class="kind-picker" aria-label="Вид подарък">
     {% for category in categories %}
       <a href="{{ url_for('gifts.new_gift', category=category) }}"
-         class="{% if category == selected %}active{% endif %}">{{ category }}</a>
+         class="kind-tile" data-kind="{{ category }}"
+         {% if category == selected %}aria-current="true"{% endif %}>
+        <span class="kind-swatch" aria-hidden="true"></span>
+        <span>{{ gift_icon(category) }} {{ category }}</span>
+      </a>
     {% endfor %}
   </nav>
 
+  {# Then the order slip for the elves, with the fields of that kind. #}
   {% if fields %}
-    <form method="post" class="form">
+    <form method="post" class="slip" data-kind="{{ selected }}">
+      <p class="slip-title">Поръчка за работилницата: {{ selected|lower }}</p>
       <input type="hidden" name="category" value="{{ selected }}">
 
-      <label for="name">Име</label>
-      <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+      <p class="slip-field">
+        <label for="name">Име</label>
+        <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+      </p>
 
-      <label for="price">Цена (€)</label>
-      <input id="price" name="price" type="number" min="0" step="0.01"
-             value="{{ form.get('price', '') }}" required>
+      <p class="slip-field">
+        <label for="price">Цена (€)</label>
+        <input id="price" name="price" type="number" min="0" step="0.01"
+               value="{{ form.get('price', '') }}" required>
+      </p>
 
       {% for name, label, step in fields %}
-        <label for="{{ name }}">{{ label }}</label>
-        <input id="{{ name }}" name="{{ name }}" type="number" min="0" step="{{ step }}"
-               value="{{ form.get(name, '') }}" required>
+        <p class="slip-field">
+          <label for="{{ name }}">{{ label }}</label>
+          <input id="{{ name }}" name="{{ name }}" type="number" min="0" step="{{ step }}"
+                 value="{{ form.get(name, '') }}" required>
+        </p>
       {% endfor %}
 
-      <button type="submit">Добави {{ selected|lower }}</button>
+      <button type="submit">{{ icon("plus") }} Добави {{ selected|lower }}</button>
     </form>
   {% else %}
-    <p>Изберете какъв подарък искате да добавите.</p>
+    <p class="slip-hint">Избери какъв подарък да направят елфите.</p>
   {% endif %}
 
   <p><a href="{{ url_for('gifts.list_gifts') }}">← Към каталога</a></p>

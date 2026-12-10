@@ -408,6 +408,44 @@ button:hover,
   color: var(--on-color);
 }
 
+/* ----- wrapping paper of each kind of gift ---------------------------- */
+
+/* Anything with data-kind="..." (a present on the shelf, a tile in the
+   form, a small box in the report) gets the paper and ribbon of its kind
+   as --wrap and --ribbon. */
+[data-kind] {
+  --wrap: var(--berry);
+  --ribbon: var(--gold);
+}
+
+[data-kind="Играчка"] {
+  --wrap: radial-gradient(var(--gold) 0.16rem, transparent 0.19rem) 0 0 / 1rem 1rem,
+          var(--berry);
+}
+
+[data-kind="Книга"] {
+  --wrap: repeating-linear-gradient(90deg, transparent 0 0.75rem,
+                                    rgb(212 167 60 / 0.45) 0.75rem 0.85rem),
+          var(--pine);
+  --ribbon: var(--berry);
+}
+
+[data-kind="Сладкиш"] {
+  --wrap: repeating-linear-gradient(-45deg, #f2c4c8 0 0.5rem, #ffffff 0.5rem 1rem);
+  --ribbon: var(--pine);
+}
+
+[data-kind="Пъзел"] {
+  --wrap: conic-gradient(var(--gold) 25%, #e5c169 0 50%,
+                         var(--gold) 0 75%, #e5c169 0) 0 0 / 1.4rem 1.4rem;
+  --ribbon: var(--pine);
+}
+
+[data-kind="Въглен"] {
+  --wrap: #3a3632;
+  --ribbon: #6e6860;
+}
+
 /* ----- gift catalog: wrapped presents on wooden shelves --------------- */
 
 .shelf-note {
@@ -451,8 +489,6 @@ button:hover,
 /* The wrapped present. More hours of work = a taller box
    (--hours comes from production_time() in the template). */
 .present {
-  --wrap: var(--berry);
-  --ribbon: var(--gold);
   position: relative;
   align-self: end;
   height: clamp(4rem, 3rem + var(--hours, 2) * 1.75rem, 10rem);
@@ -574,30 +610,6 @@ button:hover,
   animation: tag-swing 0.9s ease-out;
 }
 
-/* the wrapping paper of each kind of gift */
-.box[data-kind="Играчка"] .present {
-  --wrap: radial-gradient(var(--gold) 0.16rem, transparent 0.19rem) 0 0 / 1rem 1rem,
-          var(--berry);
-}
-
-.box[data-kind="Книга"] .present {
-  --wrap: repeating-linear-gradient(90deg, transparent 0 0.75rem,
-                                    rgb(212 167 60 / 0.45) 0.75rem 0.85rem),
-          var(--pine);
-  --ribbon: var(--berry);
-}
-
-.box[data-kind="Сладкиш"] .present {
-  --wrap: repeating-linear-gradient(-45deg, #f2c4c8 0 0.5rem, #ffffff 0.5rem 1rem);
-  --ribbon: var(--pine);
-}
-
-.box[data-kind="Пъзел"] .present {
-  --wrap: conic-gradient(var(--gold) 25%, #e5c169 0 50%,
-                         var(--gold) 0 75%, #e5c169 0) 0 0 / 1.4rem 1.4rem;
-  --ribbon: var(--pine);
-}
-
 /* an empty shelf, with a link to fill it */
 .shelf-empty {
   grid-column: 1 / -1;
@@ -666,37 +678,143 @@ button:hover,
   background: var(--bg);
 }
 
-/* ----- forms ---------------------------------------------------------- */
+/* ----- forms: an order slip for the workshop -------------------------- */
 
-.form {
+/* A paper slip; the band at the top is the wrapping paper of the chosen
+   kind of gift (pine green on the new child form). */
+.slip {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  max-width: 420px;
+  gap: 1.1rem;
+  max-width: 460px;
+  margin: 1.5rem 0;
+  padding: 2rem 1.75rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 5px 5px 0 var(--surface-soft);
 }
 
-.form label {
-  margin-top: 0.75rem;
+.slip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.7rem;
+  background: var(--wrap, light-dark(var(--pine), #2a6047));
+}
+
+.slip-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--heading);
+}
+
+.slip-field {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.slip-field label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* the answers look written by hand on a line */
+.slip-field input {
+  padding: 0.15rem 0.2rem 0.25rem;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+}
+
+.slip-field input:focus {
+  outline: none;
+  border-bottom-color: var(--gold-dark);
+  background: var(--surface-soft);
+}
+
+.slip button {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+
+.slip-hint {
+  margin: 1.5rem 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* the kinds of gift, each on a tile with its wrapping paper */
+.kind-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.kind-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.7rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.kind-tile:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.kind-tile[aria-current="true"] {
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 0 2px var(--gold);
   font-weight: 600;
 }
 
-.form input,
-.form select {
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--input-border);
-  border-radius: 4px;
-  background: var(--surface);
-  color: inherit;
-  font: inherit;
+.kind-swatch {
+  position: relative;
+  width: 5rem;
+  height: 3.5rem;
+  border-radius: 2px;
+  background: var(--wrap);
 }
 
-.form input:focus {
-  border-color: var(--gold-dark);
+/* a ribbon across the swatch, like on the presents */
+.kind-swatch::before,
+.kind-swatch::after {
+  content: "";
+  position: absolute;
+  background: var(--ribbon);
 }
 
-.form button {
-  align-self: flex-start;
-  margin-top: 1.25rem;
+.kind-swatch::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.6rem;
+  margin-left: -0.3rem;
+}
+
+.kind-swatch::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.6rem;
+  margin-top: -0.3rem;
 }
 
 /* ----- children list: Santa's list on a paper scroll ------------------ */
@@ -1294,6 +1412,36 @@ button:hover,
   }
 }
 
+/* ----- 404: a calendar door with nothing behind it -------------------- */
+
+.lost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: 1.5rem 0 1rem;
+}
+
+.lost-door {
+  flex: none;
+  width: 11rem;
+  outline: 6px double var(--gold);
+  outline-offset: 6px;
+}
+
+.lost-door .door-inside {
+  color: var(--muted);
+  font-size: 3.5rem;
+}
+
+.lost-door .door-face {
+  font-size: 2.6rem;
+}
+
+.lost h1 {
+  margin-top: 0;
+}
+
 /* ----- letter: handwritten on lined school paper --------------------- */
 
 .letter {
@@ -1394,6 +1542,174 @@ button:hover,
   color: var(--accent);
 }
 
+/* a tally: one small wrapped box for every gift */
+.tally {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tally-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--scroll-dash);
+}
+
+.tally-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tally-count {
+  font-family: var(--font-title);
+  color: var(--accent);
+  text-align: right;
+}
+
+.tally-empty {
+  color: var(--muted);
+}
+
+.elf-name {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--heading);
+}
+
+.elf-skill {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* a tiny present in the paper of its kind */
+.mini-box {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 2px;
+  background: var(--wrap);
+  background-size: 0.7rem 0.7rem;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+  vertical-align: -0.25rem;
+}
+
+.mini-box::before,
+.mini-box::after {
+  content: "";
+  position: absolute;
+  background: var(--ribbon);
+}
+
+.mini-box::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.25rem;
+  margin-left: -0.125rem;
+}
+
+.mini-box::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.25rem;
+  margin-top: -0.125rem;
+}
+
+/* the load of the sleigh as a bar, filled as far as the sleigh is full */
+.cargo {
+  max-width: 560px;
+  margin-top: 1rem;
+}
+
+.cargo-bar {
+  height: 1.6rem;
+  padding: 3px;
+  border: 3px double var(--gold);
+  background: var(--surface-soft);
+}
+
+.cargo-fill {
+  display: block;
+  width: min(100%, calc(var(--kg) / var(--max) * 100%));
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--berry) 0 1.1rem,
+                                        var(--gold) 1.1rem 1.35rem);
+  animation: load-up 1s ease-out both;
+  transform-origin: left center;
+}
+
+.cargo-text {
+  margin: 0.4rem 0 0;
+}
+
+@keyframes load-up {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargo-fill {
+    animation: none;
+  }
+}
+
+/* children with the gifts they get */
+.recipients {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipients > li {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--scroll-dash);
+}
+
+.recipient-city {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.gift-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.gift-pill .mini-box {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+}
+
+.gift-pill-empty {
+  padding-left: 0.7rem;
+  color: var(--muted);
+}
+
 /* ----- sleigh route: a dashed path with numbered stops ---------------- */
 
 .route-start {
@@ -1490,6 +1806,15 @@ button:hover,
 
   .shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tally-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .tally-boxes {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .shelf {

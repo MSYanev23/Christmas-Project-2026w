@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_icons.html" import icon %}
+{% from "_icons.html" import icon, gift_icon %}
 
 {% block title %}Отчет на работилницата{% endblock %}
 
@@ -15,45 +15,57 @@
     <div><dt>Лоши деца</dt><dd>{{ report.naughty_count }}</dd></div>
   </dl>
 
+  {# Every small box below is one gift, wrapped in the paper of its kind. #}
   <h2>{{ icon("gift") }} Подаръци по вид</h2>
-  <table class="table">
-    <thead>
-      <tr><th>Вид</th><th>Брой</th></tr>
-    </thead>
-    <tbody>
-      {% for category, count in report.by_category.items() %}
-        <tr><td>{{ category }}</td><td>{{ count }}</td></tr>
-      {% else %}
-        <tr><td colspan="2">Все още няма подаръци за раздаване.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <ul class="tally">
+    {% for category, count in report.by_category.items() %}
+      <li class="tally-row">
+        <span class="tally-name">{{ gift_icon(category) }} {{ category }}</span>
+        <span class="tally-boxes" aria-hidden="true">
+          {%- for n in range(count) %}<span class="mini-box" data-kind="{{ category }}"></span>{% endfor -%}
+        </span>
+        <span class="tally-count">{{ count }}</span>
+      </li>
+    {% else %}
+      <li class="tally-empty">Все още няма подаръци за раздаване.</li>
+    {% endfor %}
+  </ul>
 
   <h2>{{ icon("hat") }} Работа за елфите</h2>
-  <table class="table">
-    <thead>
-      <tr><th>Елф</th><th>Специалност</th><th>Подаръци</th><th>Часове</th></tr>
-    </thead>
-    <tbody>
-      {% for elf in report.elves %}
-        <tr>
-          <td>{{ elf.name }}</td>
-          <td>{{ elf.specialty }}</td>
-          <td>{{ elf.task_count }}</td>
-          <td>{{ elf.hours }} ч.</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <ul class="tally">
+    {% for elf in report.elves %}
+      <li class="tally-row">
+        <span class="tally-name">
+          <span class="elf-name">{{ elf.name }}</span>
+          <span class="elf-skill">{{ elf.specialty }}</span>
+        </span>
+        <span class="tally-boxes" aria-hidden="true">
+          {%- for gift in elf.tasks %}<span class="mini-box" data-kind="{{ gift.category() }}" title="{{ gift.name }}"></span>{% endfor -%}
+        </span>
+        <span class="tally-count">
+          {{ elf.task_count }} {% if elf.task_count == 1 %}подарък{% else %}подаръка{% endif %}, {{ elf.hours }} ч.
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
 
   <h2>{{ icon("sleigh") }} Шейната</h2>
-  <p>Товар: <strong>{{ report.sleigh.total_kg }} кг</strong> от {{ report.sleigh.max_kg }} кг
-     (свободни {{ report.sleigh.free_kg }} кг).</p>
+  {# The bar is as full as the sleigh; CSS turns the two numbers into a width. #}
+  <div class="cargo" style="--kg: {{ report.sleigh.total_kg }}; --max: {{ report.sleigh.max_kg }}">
+    <div class="cargo-bar" aria-hidden="true"><span class="cargo-fill"></span></div>
+    <p class="cargo-text">
+      <strong>{{ report.sleigh.total_kg }} кг</strong> от {{ report.sleigh.max_kg }} кг,
+      свободни {{ report.sleigh.free_kg }} кг
+    </p>
+  </div>
   {% if report.left_behind %}
     <p>Не се побраха и чакат втори курс:</p>
-    <ul class="deliveries">
+    <ul class="gift-pills">
       {% for entry in report.left_behind %}
-        <li>{{ entry.gift.name }} ({{ entry.gift.weight() }} кг) – за {{ entry.child.name }}</li>
+        <li class="gift-pill">
+          <span class="mini-box" data-kind="{{ entry.gift.category() }}" aria-hidden="true"></span>
+          {{ entry.gift.name }} ({{ entry.gift.weight() }} кг) за {{ entry.child.name }}
+        </li>
       {% endfor %}
     </ul>
   {% else %}
@@ -61,12 +73,21 @@
   {% endif %}
 
   <h2>{{ icon("star") }} Добри деца – получават подаръците от писмото си</h2>
-  <ul class="deliveries">
+  <ul class="recipients">
     {% for entry in report.deliveries if entry.child.is_nice %}
       <li>
         <a href="{{ url_for('children.detail', child_id=entry.child.id) }}">{{ entry.child.name }}</a>
-        ({{ entry.child.city }}):
-        {% for gift in entry.gifts %}{{ gift.describe() }}{% if not loop.last %}; {% endif %}{% else %}няма желания{% endfor %}
+        <span class="recipient-city">{{ entry.child.city }}</span>
+        <ul class="gift-pills">
+          {% for gift in entry.gifts %}
+            <li class="gift-pill">
+              <span class="mini-box" data-kind="{{ gift.category() }}" aria-hidden="true"></span>
+              {{ gift.name }}, {{ gift.production_time() }} ч.
+            </li>
+          {% else %}
+            <li class="gift-pill gift-pill-empty">няма желания</li>
+          {% endfor %}
+        </ul>
       </li>
     {% else %}
       <li>Няма добри деца.</li>
@@ -74,12 +95,19 @@
   </ul>
 
   <h2>{{ icon("coal") }} Лоши деца – получават въглен</h2>
-  <ul class="deliveries">
+  <ul class="recipients">
     {% for entry in report.deliveries if not entry.child.is_nice %}
       <li>
         <a href="{{ url_for('children.detail', child_id=entry.child.id) }}">{{ entry.child.name }}</a>
-        ({{ entry.child.city }}):
-        {% for gift in entry.gifts %}{{ gift.describe() }}{% if not loop.last %}; {% endif %}{% endfor %}
+        <span class="recipient-city">{{ entry.child.city }}</span>
+        <ul class="gift-pills">
+          {% for gift in entry.gifts %}
+            <li class="gift-pill">
+              <span class="mini-box" data-kind="{{ gift.category() }}" aria-hidden="true"></span>
+              {{ gift.name }}
+            </li>
+          {% endfor %}
+        </ul>
       </li>
     {% else %}
       <li>Няма лоши деца.</li>

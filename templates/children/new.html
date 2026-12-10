@@ -1,22 +1,32 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 
 {% block title %}Ново дете{% endblock %}
 
 {% block content %}
   <h1>Ново дете</h1>
 
-  <form method="post" class="form">
-    <label for="name">Име</label>
-    <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+  {# The same paper slip as the new gift form, for Santa's list. #}
+  <form method="post" class="slip">
+    <p class="slip-title">Ново име в списъка на Дядо Коледа</p>
 
-    <label for="age">Възраст (1–14 години)</label>
-    <input id="age" name="age" type="number" min="1" max="14" step="1"
-           value="{{ form.get('age', '') }}" required>
+    <p class="slip-field">
+      <label for="name">Име</label>
+      <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+    </p>
 
-    <label for="city">Град</label>
-    <input id="city" name="city" value="{{ form.get('city', '') }}" required>
+    <p class="slip-field">
+      <label for="age">Възраст (1–14 години)</label>
+      <input id="age" name="age" type="number" min="1" max="14" step="1"
+             value="{{ form.get('age', '') }}" required>
+    </p>
 
-    <button type="submit">Добави дете</button>
+    <p class="slip-field">
+      <label for="city">Град</label>
+      <input id="city" name="city" value="{{ form.get('city', '') }}" required>
+    </p>
+
+    <button type="submit">{{ icon("plus") }} Добави дете</button>
   </form>
 
   <p><a href="{{ url_for('children.list_children') }}">← Към всички деца</a></p>
